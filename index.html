@@ -36,6 +36,7 @@ input{font-family:inherit}
 <sc-if value="{{missingCount}}" hint-placeholder-val="{{ 1 }}">
 <button onClick="{{openHist}}" style="height: 44px; padding: 0 16px; font-size: 14px; font-weight: 600; background: #FFF7ED; color: #8A3A0C; border: 2px solid #D97706; border-radius: 999px">{{missingLabel}}</button>
 </sc-if>
+<button onClick="{{toggleRank}}" style="height: 44px; padding: 0 16px; font-size: 14px; font-weight: 600; background: #FFFFFF; color: #15181D; border: 2px solid #D1D5DB; border-radius: 999px; display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"></path><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"></path></svg>{{rankLabel}}</button>
 <button onClick="{{toggleRythme}}" style="height: 44px; padding: 0 16px; font-size: 14px; font-weight: 600; background: #FFFFFF; color: #15181D; border: 2px solid #D1D5DB; border-radius: 999px; display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>{{rythmeLabel}}</button>
 </div>
 </header>
@@ -53,6 +54,27 @@ input{font-family:inherit}
 </section>
 </sc-if>
 
+<sc-if value="{{rankOpen}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Classement de la semaine" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700">Classement de la semaine</h2>
+<span style="font-size: 13px; color: #4B5563">Le top 3 gagne 1 point Daher en fin de semaine · tous shifts confondus</span>
+</div>
+<p style="margin: 0; font-size: 14px; color: #374151">Seuls les colis <strong>validés sans erreur</strong> comptent (bonne caisse, lettre de voiture mise). Aller vite en faisant des erreurs ne fait pas gagner.</p>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ranking}}" as="rk" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 40px minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 52px; padding: 6px 12px; border-radius: 10px; font-size: 15px; background: {{rk.bg}}; border: 2px solid {{rk.line}}">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: {{rk.medal}}">{{rk.pos}}</span>
+<span style="font-weight: {{rk.weight}}">{{rk.name}}</span>
+<span style="color: #374151">{{rk.ok}} sans erreur cette semaine</span>
+<span style="color: #4B5563; font-size: 14px">{{rk.total}} pts Daher au total</span>
+<span style="justify-self: end; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: {{rk.badgeBg}}; color: {{rk.badgeFg}}">{{rk.badge}}</span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; color: #4B5563">Démo : collègues fictifs. Chacun peut choisir de ne pas apparaître dans le classement.</p>
+</section>
+</sc-if>
 <section style="background: #FFFFFF; border: 2px solid #1F5FD1; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
 <label for="scan" style="font-size: 16px; font-weight: 600">Scanne un OT, un BR ou un colis allemand</label>
 <div style="display: flex; gap: 10px; flex-wrap: wrap">
@@ -471,7 +493,7 @@ class Component extends DCLogic {
       ],
       scan: '', scanMsg: '', scanOk: false, lvWarn: '', splitting: false, lots: '',
       rythmeOpen: false, histOpen: false,
-      chatOpen: false, chatInput: '', flow: null, escalate: false, msgs: [], tab: 'bot', idle: false, lastDiv: { divCed: '0210', divPren: 'MACS', mag: 'S001' },
+      chatOpen: false, chatInput: '', flow: null, escalate: false, msgs: [], tab: 'bot', idle: false, rankOpen: false, lastDiv: { divCed: '0210', divPren: 'MACS', mag: 'S001' },
       chefMsgs: [{ from: 'chef', text: 'Ici ton chef d’équipe. Écris-moi si tu as besoin, je reçois ton message avec ton XA et ce que tu es en train de faire.' }]
     };
   }
@@ -657,6 +679,29 @@ class Component extends DCLogic {
       elapsed: fmtDur(elapsedMin),
       rythmeOpen: s.rythmeOpen,
       rythmeLabel: s.rythmeOpen ? 'Masquer mon rythme' : 'Mon rythme',
+      rankOpen: s.rankOpen,
+      rankLabel: s.rankOpen ? 'Masquer le classement' : 'Classement',
+      toggleRank: () => this.setState({ rankOpen: !s.rankOpen }),
+      ranking: (() => {
+        const mine = 212 + all.filter((r) => r.status === 'valide' && r.lv && !wrongLV(r)).length;
+        const people = [
+          { name: 'Toi · XA[…] · matin', ok: mine, total: 12, me: true },
+          { name: 'Opérateur B · matin', ok: 231, total: 18 },
+          { name: 'Opérateur C · après-midi', ok: 219, total: 9 },
+          { name: 'Opérateur D · après-midi', ok: 198, total: 21 },
+          { name: 'Opérateur E · matin', ok: 176, total: 5 },
+          { name: 'Opérateur F · après-midi', ok: 143, total: 2 }
+        ].sort((a, b) => b.ok - a.ok);
+        const medals = ['#B7791F', '#6B7280', '#9A5B2E'];
+        return people.map((p, i) => ({
+          pos: i + 1, name: p.name, ok: p.ok, total: p.total,
+          weight: p.me ? '700' : '500',
+          medal: i < 3 ? medals[i] : '#9CA3AF',
+          bg: p.me ? '#EEF3FD' : '#FFFFFF', line: p.me ? '#1F5FD1' : '#F3F4F6',
+          badge: i < 3 ? '+1 point Daher' : '—',
+          badgeBg: i < 3 ? '#FFF4D6' : '#F3F4F6', badgeFg: i < 3 ? '#7A4B00' : '#6B7280'
+        }));
+      })(),
       toggleRythme: () => this.setState({ rythmeOpen: !s.rythmeOpen }),
       missingCount: missing.length,
       missingLabel: missing.length + (missing.length > 1 ? ' colis sans lettre de voiture' : ' colis sans lettre de voiture'),

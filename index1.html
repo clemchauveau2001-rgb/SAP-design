@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Poste Colis — démo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F4F6}
+a{color:#1F5FD1}a:hover{color:#174AA6}
+button{font-family:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.45}
+input{font-family:inherit}
+@keyframes vprog{from{width:0}to{width:100%}}
+@keyframes vpulse{0%,100%{opacity:.55}50%{opacity:1}}
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+</head>
+<body>
+<div id="root"></div>
+<template id="tpl">
+<div onPointerDown="{{touch}}" onKeyDown="{{touch}}" style="min-height: 100vh; background: #F3F4F6; color: #15181D; font-family: Inter, system-ui, sans-serif; box-sizing: border-box; padding: 24px 24px 110px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">Poste Colis</h1>
+<p style="margin: 4px 0 0; font-size: 14px; color: #4B5563">Un seul scan pour tout · SAP reste le système officiel : cet écran ne garde rien, il envoie tout à SAP</p>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<span style="font-size: 14px; color: #374151">Connecté : <strong>XA[…]</strong> · shift du matin</span>
+<button onClick="{{endShift}}" style="height: 44px; padding: 0 16px; font-size: 14px; font-weight: 600; background: #FFFFFF; color: #15181D; border: 2px solid #D1D5DB; border-radius: 999px">Fin de shift</button>
+<sc-if value="{{missingCount}}" hint-placeholder-val="{{ 1 }}">
+<button onClick="{{openHist}}" style="height: 44px; padding: 0 16px; font-size: 14px; font-weight: 600; background: #FFF7ED; color: #8A3A0C; border: 2px solid #D97706; border-radius: 999px">{{missingLabel}}</button>
+</sc-if>
+<button onClick="{{toggleRythme}}" style="height: 44px; padding: 0 16px; font-size: 14px; font-weight: 600; background: #FFFFFF; color: #15181D; border: 2px solid #D1D5DB; border-radius: 999px; display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>{{rythmeLabel}}</button>
+</div>
+</header>
+
+<sc-if value="{{rythmeOpen}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Mon rythme" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px">
+<div><div style="font-size: 13px; color: #4B5563">Traités aujourd'hui</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700">{{done}} <span style="font-size: 18px; color: #6B7280; font-weight: 500">/ {{quota}}</span></div></div>
+<div><div style="font-size: 13px; color: #4B5563">Par heure</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700">{{perHour}}</div></div>
+<div><div style="font-size: 13px; color: #4B5563">Par minute</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700">{{perMin}}</div></div>
+<div><div style="font-size: 13px; color: #4B5563">Reste à faire</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700">{{remaining}}</div></div>
+</div>
+<div style="height: 10px; background: #E5E7EB; border-radius: 999px; overflow: hidden"><div style="height: 10px; background: #1F5FD1; border-radius: 999px; width: {{pct}}"></div></div>
+<p style="margin: 0; font-size: 13px; color: #4B5563">Calculé sur {{elapsed}} de poste. Visible seulement quand tu cliques.</p>
+</section>
+</sc-if>
+
+<section style="background: #FFFFFF; border: 2px solid #1F5FD1; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<label for="scan" style="font-size: 16px; font-weight: 600">Scanne un OT, un BR ou un colis allemand</label>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<input id="scan" autoFocus="{{ true }}" value="{{scan}}" onChange="{{onScan}}" onKeyDown="{{onKey}}" placeholder="Le code arrive ici tout seul" style="flex: 1 1 240px; height: 60px; box-sizing: border-box; padding: 0 18px; font-size: 20px; border: 2px solid #D1D5DB; border-radius: 10px; color: #15181D; background: #F9FAFB">
+<button onClick="{{submitScan}}" style="height: 60px; padding: 0 24px; font-size: 16px; font-weight: 600; background: #15181D; color: #FFFFFF; border: 0; border-radius: 10px">OK</button>
+</div>
+<sc-if value="{{scanMsg}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 10px 14px; border-radius: 10px; font-size: 15px; font-weight: 500; background: {{scanMsgBg}}; color: {{scanMsgFg}}">{{scanMsg}}</p>
+</sc-if>
+<sc-if value="{{lvWarn}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: #FFF7ED; border: 2px solid #D97706">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"></path><path d="M12 10v5M12 18h.01"></path></svg>
+<span style="flex: 1 1 260px; font-size: 15px; font-weight: 500; color: #7C2D12"><strong>{{lvWarn}}</strong> n'a pas de lettre de voiture. Tu peux continuer, il reste dans la liste à compléter.</span>
+<button onClick="{{fixLvWarn}}" style="height: 44px; padding: 0 16px; font-size: 14px; font-weight: 600; background: #B45309; color: #FFFFFF; border: 0; border-radius: 10px">L'ajouter maintenant</button>
+<button onClick="{{dismissLv}}" style="height: 44px; padding: 0 16px; font-size: 14px; font-weight: 600; background: #FFFFFF; color: #15181D; border: 2px solid #D1D5DB; border-radius: 10px">Plus tard</button>
+</div>
+</sc-if>
+<p style="margin: 0; font-size: 13px; color: #4B5563">Mode test : tout code scanné est accepté. Démo : scanne OT-0045200, mets une quantité, puis choisis sa lettre de voiture. Scanne ensuite BR-551210 sans en choisir pour voir l'alerte.</p>
+<button onClick="{{sleepNow}}" style="align-self: flex-start; height: 40px; padding: 0 14px; font-size: 13px; font-weight: 600; background: #FFFFFF; color: #174AA6; border: 2px solid #D1D5DB; border-radius: 8px">Démo : tester la mise en veille</button>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section style="flex: 999 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{noCurrent}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 40px 20px; text-align: center; color: #4B5563; font-size: 16px">Rien en cours. Scanne un OT, un BR ou un colis allemand pour commencer.</div>
+</sc-if>
+<sc-if value="{{hasCurrent}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: {{selT.bg}}; color: {{selT.fg}}">{{selT.label}}</span>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">{{rec.id}}</div>
+</div>
+<sc-if value="{{editing}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #F3F4F6; color: #374151">Modification d'un colis déjà validé</span>
+</sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+<span style="font-size: 13px; color: #4B5563">Mode test · type :</span>
+<sc-for list="{{typeSwitch}}" as="ts" hint-placeholder-count="3">
+<button onClick="{{ts.go}}" aria-pressed="{{ts.on}}" style="min-height: 40px; padding: 0 12px; font-size: 13px; font-weight: 600; border-radius: 8px; background: {{ts.bg}}; color: {{ts.fg}}; border: 2px solid {{ts.line}}">{{ts.label}}</button>
+</sc-for>
+</div>
+<p style="margin: 0; padding: 10px 14px; background: #F3F4F6; border-radius: 10px; font-size: 14px; color: #374151">Derrière, dans SAP : <strong style="color: #15181D">{{selT.sap}}</strong></p>
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<label for="qty" style="font-size: 15px; font-weight: 600">Quantité</label>
+<input id="qty" type="number" min="1" value="{{qtyValue}}" onChange="{{onQty}}" style="height: 48px; width: 120px; box-sizing: border-box; padding: 0 14px; font-size: 18px; border: 2px solid #D1D5DB; border-radius: 10px">
+<span style="font-size: 14px; color: #4B5563">pièces</span>
+<span style="font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: {{urgBg}}; color: {{urgFg}}">{{urgText}}</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<label for="lotpn" style="font-size: 15px; font-weight: 600">N° de lot ou PN</label>
+<input id="lotpn" value="{{lotpnValue}}" onChange="{{onLotpn}}" placeholder="Scanne ou tape le n°" style="flex: 0 1 280px; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 14px; font-size: 16px; font-family: ui-monospace, monospace; border: 2px solid #D1D5DB; border-radius: 10px">
+</div>
+<sc-if value="{{isOT}}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px solid #D1D5DB; border-radius: 12px; overflow: hidden">
+<div style="padding: 10px 14px; background: #F3F4F6; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px">
+<strong style="font-size: 14px">Rempli pour toi dans SAP · Transfert de stock inter-divisions</strong>
+<span style="font-size: 12px; color: #4B5563">écran « SPC »</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; gap: 8px 12px; align-items: center; padding: 12px 14px; font-size: 14px">
+<sc-for list="{{otFields}}" as="f" hint-placeholder-count="6">
+<label for="{{f.key}}" style="color: #374151">{{f.label}}</label>
+<input id="{{f.key}}" value="{{f.value}}" onChange="{{f.onChange}}" placeholder="{{f.ph}}" style="min-width: 0; height: 40px; box-sizing: border-box; padding: 0 10px; font-size: 15px; font-family: ui-monospace, monospace; border: 2px solid {{f.line}}; border-radius: 8px">
+<span style="justify-self: start; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: {{f.bg}}; color: {{f.fg}}">{{f.badge}}</span>
+</sc-for>
+</div>
+<p style="margin: 0; padding: 0 14px 12px; font-size: 13px; color: #4B5563">Le numéro de commande se scanne sur la feuille du colis. Le poste OT est à saisir par toi : sans lui, l’OT ne peut pas être validé. Les divisions et le magasin reprennent ta dernière saisie : vérifie-les.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{showSteps}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 13px; font-weight: 600; color: #6B7280; text-transform: uppercase; letter-spacing: .04em">Étapes et contrôles</h3>
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+<sc-if value="{{st.isCheck}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{st.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 8px 12px; text-align: left; font-size: 15px; color: #15181D; background: {{st.bg}}; border: 2px solid {{st.line}}; border-radius: 10px">
+<span style="flex: 0 0 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; background: {{st.box}}; border: 2px solid {{st.line}}">
+<sc-if value="{{st.ok}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></sc-if>
+</span>
+<span style="flex: 1 1 auto">{{st.label}}</span>
+<sc-if value="{{st.hasTag}}" hint-placeholder-val="{{ true }}"><span style="flex: 0 0 auto; font-size: 12px; font-weight: 600; font-family: ui-monospace, monospace; padding: 3px 8px; border-radius: 6px; background: #F3F4F6; color: #374151">{{st.tag}}</span></sc-if>
+</button>
+</sc-if>
+<sc-if value="{{st.isLv}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 10px 12px; border-radius: 10px; background: {{st.bg}}; border: 2px solid {{st.line}}">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center">
+<span style="font-size: 15px">{{st.label}}</span>
+<span style="font-size: 12px; font-weight: 600; font-family: ui-monospace, monospace; padding: 3px 8px; border-radius: 6px; background: #F3F4F6; color: #374151">{{st.tag}}</span>
+</div>
+<div style="font-size: 14px; color: #374151">Ce colis va dans une caisse <strong>{{st.profile}}</strong>. Choisis-la dans tes lettres de voiture :</div>
+<sc-if value="{{st.hasChoices}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{st.choices}}" as="ch" hint-placeholder-count="2">
+<button onClick="{{ch.pick}}" aria-pressed="{{ch.selected}}" style="min-height: 48px; padding: 0 14px; font-size: 15px; font-weight: 600; font-family: ui-monospace, monospace; border-radius: 10px; background: {{ch.bg}}; color: {{ch.fg}}; border: 2px solid {{ch.line}}">{{ch.code}}</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{st.noChoice}}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 14px; font-weight: 500; color: #8A3A0C">{{st.noChoiceMsg}}</div>
+</sc-if>
+<sc-if value="{{st.wrong}}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 14px; font-weight: 600; color: #B42318">{{st.lvValue}} n'est plus la bonne caisse (la quantité a changé). Choisis-en une autre.</div>
+</sc-if>
+</div>
+</sc-if>
+</sc-for>
+</div>
+<button onClick="{{process}}" disabled="{{notReady}}" style="height: 56px; font-size: 17px; font-weight: 600; background: #1F5FD1; color: #FFFFFF; border: 0; border-radius: 12px">{{actionLabel}}</button>
+<button onClick="{{openSplit}}" style="height: 48px; font-size: 15px; font-weight: 600; background: #FFFFFF; color: #15181D; border: 2px solid #D1D5DB; border-radius: 12px">Diviser…</button>
+</sc-if>
+
+<sc-if value="{{splitting}}" hint-placeholder-val="{{ false }}">
+<div style="border: 2px solid #D97706; background: #FFF7ED; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<strong style="font-size: 15px; color: #7C2D12">Division : à confirmer</strong>
+<span style="font-size: 13px; color: #7C2D12">Dans SAP : {{selT.splitSap}}</span>
+<sc-if value="{{small}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 14px; color: #7C2D12">Petit colis ({{qtyValue}} pièces) : une division est rarement nécessaire. Vérifie avant de confirmer.</p>
+</sc-if>
+<label for="lots" style="font-size: 14px; color: #374151">Pièces max par sachet (norme de la destination)</label>
+<input id="lots" type="number" min="1" value="{{lots}}" onChange="{{onLots}}" style="height: 48px; box-sizing: border-box; padding: 0 14px; font-size: 18px; border: 2px solid #D1D5DB; border-radius: 10px; width: 140px">
+<p style="margin: 0; font-size: 14px; color: #374151">{{splitRecap}}</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button onClick="{{confirmSplit}}" disabled="{{splitInvalid}}" style="height: 48px; padding: 0 18px; font-size: 15px; font-weight: 600; background: #B45309; color: #FFFFFF; border: 0; border-radius: 10px">Confirmer la division</button>
+<button onClick="{{cancelSplit}}" style="height: 48px; padding: 0 18px; font-size: 15px; font-weight: 600; background: #FFFFFF; color: #15181D; border: 2px solid #D1D5DB; border-radius: 10px">Annuler</button>
+</div>
+</div>
+</sc-if>
+</sc-if>
+</section>
+
+<section style="flex: 1 1 340px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #374151">Mes lettres de voiture</h2>
+<p style="margin: 0; font-size: 13px; color: #4B5563">Scanne les caisses que tu as avec toi. Elles sont à toi seul (ton XA) et s'effacent à la fin de ton shift, sauf les permanentes (cadenas), qu'on ne peut pas supprimer.</p>
+<div style="display: flex; gap: 8px">
+<label for="lvscan" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Scanner une lettre de voiture</label>
+<input id="lvscan" value="{{lvScan}}" onChange="{{onLvScan}}" onKeyDown="{{onLvKey}}" placeholder="ex. CL111/CD/CD/CD/OIB1" style="flex: 1 1 auto; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 12px; font-size: 15px; font-family: ui-monospace, monospace; border: 2px solid #D1D5DB; border-radius: 10px; background: #F9FAFB">
+<button onClick="{{addLvBtn}}" style="height: 48px; padding: 0 16px; font-size: 15px; font-weight: 600; background: #15181D; color: #FFFFFF; border: 0; border-radius: 10px">Ajouter</button>
+</div>
+<sc-if value="{{lvMsg}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 14px; font-weight: 500; color: {{lvMsgFg}}">{{lvMsg}}</p>
+</sc-if>
+<sc-for list="{{myLvs}}" as="l" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; border-radius: 10px; background: #F9FAFB">
+<div style="flex: 1 1 auto; min-width: 0">
+<div style="font-size: 14px; font-weight: 700; font-family: ui-monospace, monospace">{{l.code}}</div>
+<div style="font-size: 12px; color: #4B5563">{{l.profile}} · {{l.expiry}}</div>
+</div>
+<sc-if value="{{l.canRemove}}" hint-placeholder-val="{{ true }}"><button onClick="{{l.remove}}" aria-label="{{l.removeLabel}}" style="flex: 0 0 44px; width: 44px; height: 44px; background: transparent; border: 0; color: #374151; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button></sc-if>
+<sc-if value="{{l.locked}}" hint-placeholder-val="{{ false }}"><span style="flex: 0 0 44px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #6B7280"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Verrouillée"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span></sc-if>
+</div>
+</sc-for>
+<h2 style="margin: 12px 0 4px; font-size: 15px; font-weight: 600; color: #374151">5 derniers traités</h2>
+<sc-for list="{{last5}}" as="r" hint-placeholder-count="5">
+<button onClick="{{r.edit}}" style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; text-align: left; border-radius: 10px; border: 2px solid {{r.line}}; background: {{r.bg}}; color: #15181D; font-size: 15px">
+<span style="font-size: 13px; color: #4B5563; flex: 0 0 44px">{{r.time}}</span>
+<span style="font-weight: 600; flex: 1 1 auto">{{r.id}}</span>
+<span style="font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: {{r.tBg}}; color: {{r.tFg}}">{{r.tShort}}</span>
+<sc-if value="{{r.missing}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 600; color: #8A3A0C">Sans LV</span></sc-if>
+</button>
+</sc-for>
+<button onClick="{{toggleHist}}" style="margin-top: 4px; height: 48px; font-size: 15px; font-weight: 600; background: #FFFFFF; color: #174AA6; border: 2px solid #D1D5DB; border-radius: 12px">{{histLabel}}</button>
+</section>
+</div>
+
+<sc-if value="{{histOpen}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Tout mon historique" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 12px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700">Tout ce que j'ai traité aujourd'hui</h2>
+<span style="font-size: 13px; color: #4B5563">{{histCount}} colis · en orange : lettre de voiture manquante</span>
+</div>
+<div style="overflow-x: auto">
+<div style="min-width: 860px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: grid; grid-template-columns: 0.6fr 1.2fr 0.9fr 1.2fr 0.5fr 1.4fr 0.8fr 0.9fr; gap: 10px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #6B7280; text-transform: uppercase; letter-spacing: .04em">
+<span>Heure</span><span>Code</span><span>Type</span><span>Lot / PN</span><span>Qté</span><span>Lettre de voiture</span><span>Statut</span><span></span>
+</div>
+<sc-for list="{{hist}}" as="h" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 0.6fr 1.2fr 0.9fr 1.2fr 0.5fr 1.4fr 0.8fr 0.9fr; gap: 10px; align-items: center; min-height: 52px; padding: 6px 12px; border-radius: 10px; font-size: 15px; background: {{h.bg}}">
+<span style="color: #4B5563">{{h.time}}</span>
+<span style="font-weight: 600">{{h.id}}</span>
+<span style="justify-self: start; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: {{h.tBg}}; color: {{h.tFg}}">{{h.tShort}}</span>
+<span style="font-family: ui-monospace, monospace; font-size: 14px">{{h.lotpn}}</span>
+<span>{{h.qtyText}}</span>
+<span style="font-weight: 500; color: {{h.lvFg}}">{{h.lvText}}</span>
+<span style="font-size: 14px; color: #374151">{{h.status}}</span>
+<button onClick="{{h.edit}}" style="height: 40px; padding: 0 12px; font-size: 14px; font-weight: 600; background: #FFFFFF; color: #174AA6; border: 2px solid #D1D5DB; border-radius: 8px">Modifier</button>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+</sc-if>
+
+</div>
+
+<div style="position: fixed; right: 24px; bottom: 24px; z-index: 10; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; max-width: calc(100vw - 48px)">
+<sc-if value="{{chatOpen}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Assistant" style="width: 380px; max-width: 100%; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 16px; box-shadow: 0 12px 32px rgba(17, 24, 39, .18); display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 10px 8px 10px 16px; background: #15181D; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center">
+<div><strong style="font-size: 15px">Assistance</strong><div style="font-size: 12px; color: #D1D5DB">{{chatSub}}</div></div>
+<button onClick="{{toggleChat}}" aria-label="Fermer l'assistant" style="width: 44px; height: 44px; background: transparent; border: 0; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div role="tablist" style="display: flex; gap: 6px; padding: 10px 14px 0">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="2">
+<button role="tab" aria-selected="{{tb.on}}" onClick="{{tb.go}}" style="flex: 1 1 0; min-height: 44px; font-size: 14px; font-weight: 600; border-radius: 10px; border: 2px solid {{tb.line}}; background: {{tb.bg}}; color: {{tb.fg}}">{{tb.label}}</button>
+</sc-for>
+</div>
+<div style="padding: 14px; display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto">
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="2">
+<div style="align-self: {{m.align}}; max-width: 88%; padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.45; white-space: pre-line; background: {{m.bg}}; color: {{m.fg}}">{{m.text}}</div>
+</sc-for>
+</div>
+<div style="padding: 0 14px 10px; display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{chips}}" as="g" hint-placeholder-count="4">
+<button onClick="{{g.go}}" style="min-height: 40px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 0; border-radius: 999px; background: {{g.bg}}; color: {{g.fg}}">{{g.q}}</button>
+</sc-for>
+</div>
+<div style="padding: 10px 14px 14px; display: flex; gap: 8px; border-top: 1px solid #E5E7EB">
+<label for="chatq" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ton problème</label>
+<input id="chatq" value="{{chatInput}}" onChange="{{onChat}}" onKeyDown="{{onChatKey}}" placeholder="{{chatPlaceholder}}" style="flex: 1 1 auto; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 12px; font-size: 15px; border: 2px solid #D1D5DB; border-radius: 10px">
+<button onClick="{{sendChat}}" style="height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; background: #1F5FD1; color: #FFFFFF; border: 0; border-radius: 10px">Envoyer</button>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{chatClosed}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{toggleChat}}" style="height: 56px; padding: 0 22px; font-size: 16px; font-weight: 600; background: #15181D; color: #FFFFFF; border: 0; border-radius: 999px; box-shadow: 0 8px 24px rgba(17, 24, 39, .22); display: flex; align-items: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>Assistance</button>
+</sc-if>
+</div>
+
+<sc-if value="{{idle}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{wake}}" aria-label="Reprendre le travail" style="position: fixed; inset: 0; z-index: 50; border: 0; padding: 24px; background: #0B0D10; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-align: left; cursor: pointer">
+<div style="width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 20px">
+<div style="aspect-ratio: 16 / 9; width: 100%; border-radius: 16px; background: #1A1F27; border: 1px solid #2C333D; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; position: relative; overflow: hidden">
+<svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="animation: vpulse 2.4s ease-in-out infinite"><circle cx="12" cy="12" r="10"></circle><path d="M10 8l6 4-6 4V8z" fill="#FFFFFF"></path></svg>
+<span style="font-size: 16px; color: #D1D5DB">[VIDÉO À CHOISIR : consignes, formation, infos du site…]</span>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #2C333D"><div style="height: 4px; background: #1F5FD1; animation: vprog 30s linear infinite"></div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-end">
+<div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">Poste en veille · XA[…]</div>
+<div style="font-size: 16px; color: #D1D5DB; margin-top: 6px">{{idleKeep}}</div>
+</div>
+<span style="font-size: 16px; font-weight: 600; padding: 12px 18px; border-radius: 999px; background: #FFFFFF; color: #15181D">Touche l'écran pour reprendre</span>
+</div>
+</div>
+</button>
+</sc-if>
+
+</div>
+</template>
+<script>
+/* Mini moteur de rendu : lit le gabarit ci-dessus et l'affiche avec React. */
+(function () {
+  const h = React.createElement;
+  const EVENTS = { onclick: 'onClick', onchange: 'onChange', onkeydown: 'onKeyDown', onpointerdown: 'onPointerDown' };
+  const RENAME = { class: 'className', for: 'htmlFor', autofocus: 'autoFocus', tabindex: 'tabIndex', readonly: 'readOnly' };
+  function lit(p) {
+    if (p === 'true') return true;
+    if (p === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(p)) return Number(p);
+    return undefined;
+  }
+  function look(path, scope) {
+    path = path.trim();
+    const l = lit(path);
+    if (l !== undefined) return l;
+    return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope);
+  }
+  const WHOLE = /^\{\{\s*([^}]+?)\s*\}\}$/;
+  function val(raw, scope) {
+    const m = raw.match(WHOLE);
+    if (m) return look(m[1], scope);
+    return raw.replace(/\{\{\s*([^}]+?)\s*\}\}/g, (_, p) => { const v = look(p, scope); return v == null ? '' : String(v); });
+  }
+  function camel(s) { return s.replace(/-([a-z])/g, (_, c) => c.toUpperCase()); }
+  function styleObj(str) {
+    const o = {};
+    str.split(';').forEach((d) => {
+      const i = d.indexOf(':');
+      if (i < 0) return;
+      const k = d.slice(0, i).trim(); const v = d.slice(i + 1).trim();
+      if (k) o[k.startsWith('--') ? k : camel(k)] = v;
+    });
+    return o;
+  }
+  function kids(node, scope) {
+    const out = [];
+    node.childNodes.forEach((c, i) => { const r = walk(c, scope, i); if (r !== null && r !== undefined) out.push(r); });
+    return out;
+  }
+  function walk(node, scope, key) {
+    if (node.nodeType === 3) return val(node.textContent, scope);
+    if (node.nodeType !== 1) return null;
+    const tag = node.localName;
+    if (tag === 'sc-if') return look(node.getAttribute('value').replace(/^\{\{|\}\}$/g, ''), scope) ? h(React.Fragment, { key }, kids(node, scope)) : null;
+    if (tag === 'sc-for') {
+      const list = val(node.getAttribute('list'), scope) || [];
+      const as = node.getAttribute('as');
+      return h(React.Fragment, { key }, list.map((it, i) => h(React.Fragment, { key: i }, kids(node, Object.assign({}, scope, { [as]: it, $index: i })))));
+    }
+    const props = { key };
+    const svg = node.namespaceURI === 'http://www.w3.org/2000/svg';
+    for (const a of Array.from(node.attributes)) {
+      let n = a.name;
+      if (n.startsWith('hint-')) continue;
+      const v = val(a.value, scope);
+      if (EVENTS[n]) { props[EVENTS[n]] = v; continue; }
+      if (n === 'style') { props.style = styleObj(String(v)); continue; }
+      if (RENAME[n]) n = RENAME[n];
+      else if (svg && n.includes('-') && !n.startsWith('aria-') && !n.startsWith('data-')) n = camel(n);
+      props[n] = v;
+    }
+    if (tag === 'input' && 'value' in props && !props.onChange) props.readOnly = true;
+    const ch = kids(node, scope);
+    return ch.length ? h(tag, props, ch) : h(tag, props);
+  }
+  const root = document.getElementById('tpl').content;
+  window.DCLogic = class extends React.Component {
+    render() { const vals = this.renderVals(); const out = []; root.childNodes.forEach((c, i) => { const r = walk(c, vals, i); if (r !== null) out.push(r); }); return h(React.Fragment, null, out); }
+  };
+})();
+</script>
+<script>
+const IQAM = [
+  { label: 'I · Identification : référence = celle du bon' },
+  { label: 'Q · Quantité comptée = quantité annoncée' },
+  { label: 'A · Aspect : colis et pièces sans dommage' },
+  { label: 'M · Marquage : étiquettes et marquages conformes' }
+];
+const TYPES = {
+  OT: { label: 'Ordre de transfert (OT)', short: 'OT', bg: '#EDE7FA', fg: '#5B34A6', action: 'Valider l’OT', needsLV: true,
+    sap: 'OT puis VL32N', splitSap: 'VL31N',
+    steps: [{ label: 'Sortir la gamme', tag: 'OT' }, { lv: true, label: 'Lettre de voiture (destination)', tag: 'VL32N' }] },
+  BR: { label: 'Bon de réception (BR)', short: 'BR', bg: '#DDF2EE', fg: '#0F5E55', action: 'Valider le BR', needsLV: true,
+    sap: 'BR puis VL32N', splitSap: 'MB11',
+    steps: [{ label: 'Sortir la gamme', tag: 'BR' }, { lv: true, label: 'Lettre de voiture (destination)', tag: 'VL32N' }].concat(IQAM) },
+  DE: { label: 'Colis Allemagne', short: 'Colis DE', bg: '#FFEBD6', fg: '#8A3A0C', action: 'Valider le colis', needsLV: true,
+    sap: 'Transaction livraison EWM (MB5T si problème)', splitSap: 'Transaction livraison EWM',
+    steps: [{ label: 'Traiter la livraison', tag: 'Livraison EWM' }, { lv: true, label: 'Lettre de voiture (destination)', tag: 'Livraison EWM' }].concat(IQAM) }
+};
+const FLOWS = {
+  sap: { title: 'SAP bloqué ou figé', steps: [
+    'Attends 30 secondes sans cliquer, puis appuie une fois sur Entrée.',
+    'Ferme seulement la fenêtre SAP bloquée, puis rouvre la transaction depuis tes favoris.',
+    'Déconnecte-toi de SAP et reconnecte-toi. Ton travail validé est déjà enregistré.'] },
+  introuvable: { title: 'Code introuvable', steps: [
+    'Rescanne le code bien à plat, ou tape-le à la main dans le champ de scan.',
+    'Vérifie le type : un OT commence par OT, un BR par BR, un colis allemand par DE.',
+    'Si c’est un colis allemand, il est peut-être encore en transit : regarde dans MB5T.'] },
+  ecart: { title: 'Quantité qui ne correspond pas', steps: [
+    'Recompte les pièces une deuxième fois.',
+    'Si l’écart reste, ne valide pas : laisse l’étape Q décochée.'] },
+  imprimante: { title: 'La gamme ne sort pas', steps: [
+    'Vérifie que l’imprimante est allumée, a du papier, et qu’aucun voyant n’est rouge.',
+    'Relance l’impression depuis la transaction (OT ou BR).'] },
+  erreur: { title: 'Message d’erreur SAP', steps: [
+    'Tape ici le message affiché en bas de l’écran SAP : la vraie version te l’explique en clair.',
+    'Appuie sur Échap pour revenir à l’écran précédent, puis refais l’étape.'] }
+};
+const PROBLEMS = [['SAP bloqué', 'sap'], ['Code introuvable', 'introuvable'], ['Quantité fausse', 'ecart'], ['La gamme ne sort pas', 'imprimante'], ['Message d’erreur', 'erreur']];
+function detectFlow(t) {
+  if (/sap|fig|plant|lent|bloqu|freez/.test(t)) return 'sap';
+  if (/introuv|trouve pas|inconnu|reconna/.test(t)) return 'introuvable';
+  if (/quantit|écart|ecart|manque|compt/.test(t)) return 'ecart';
+  if (/imprim|papier|sort pas/.test(t)) return 'imprimante';
+  if (/erreur|message/.test(t)) return 'erreur';
+  return null;
+}
+function faq(t) {
+  if (/divis/.test(t)) return 'Division : OT → VL31N, BR → MB11, colis allemand → dans la transaction livraison EWM. Ici, tu cliques juste sur « Diviser ».';
+  if (/lettre|voiture|\blv\b/.test(t)) return 'Chaque caisse a sa lettre de voiture (ex. CL96/CD/CD/CD/OIB1). Plus de 7 pièces → caisse CA, sinon CD. « Pièce attendue » sur la gamme → OIB1, sinon OIB3. En début de poste, scanne tes caisses dans « Mes lettres de voiture » : elles sont à toi, gardées jusqu’à la fin de ton shift, et tu peux en supprimer. Pour finir un colis, tu choisis sa caisse dans ta liste : l’écran ne te propose que les bonnes. Si tu l’oublies, il te le signale et le colis reste dans la liste « sans lettre de voiture ».';
+  if (/allemand|allemagne|ewm|mb5t/.test(t)) return 'Colis allemand : presque tout se fait dans la transaction livraison EWM. En cas de problème : MB5T.';
+  if (/\bbr\b|réception|reception/.test(t)) return 'BR : gamme dans la transaction BR, puis VL32N. Pour diviser : MB11.';
+  if (/\bot\b|transfert|gamme/.test(t)) return 'OT : gamme dans la transaction OT, puis lettre de voiture en VL32N. Pour diviser : VL31N.';
+  if (/iqam|contr[oô]le/.test(t)) return 'IQAM : Identification, Quantité, Aspect, Marquage. Les 4 doivent être bons avant de valider.';
+  return null;
+}
+function fmtDur(min) { const h = Math.floor(min / 60); const m = Math.round(min % 60); return h + ' h ' + String(m).padStart(2, '0'); }
+function nowHM() { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+function allTrue(type) { return TYPES[type].steps.map(() => true); }
+const PROFILES = { 'CD-OIB1': 'CD · pièce attendue', 'CD-OIB3': 'CD · pas pressé', 'CA-OIB1': 'CA (plus de 7 pièces) · pièce attendue', 'CA-OIB3': 'CA (plus de 7 pièces) · pas pressé', 'HM-OIB1': 'Hors module · pièce attendue', 'HM-OIB3': 'Hors module · pas pressé' };
+function prioOf(r) { return r.urgent ? 'OIB1' : 'OIB3'; }
+function catOf(r) { const q = parseInt(r.qty, 10); return q > 0 ? (q > 7 ? 'CA' : 'CD') : null; }
+function keyOf(r) { const c = catOf(r); return c ? c + '-' + prioOf(r) : null; }
+function parseLV(v) { const p = String(v || '').split('/'); return p.length >= 3 ? { cat: p[1], prio: p[p.length - 1] } : null; }
+function fits(v, r) { const p = parseLV(v); const c = catOf(r); return !!p && !!c && p.cat === c && p.prio === prioOf(r); }
+function wrongLV(r) { return !!r && !!r.lv && !!catOf(r) && !fits(r.lv, r); }
+function missingLV(r) { return !!r && TYPES[r.type].needsLV && !r.lv; }
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.start = Date.now() - 90 * 60000;
+    const seed = [
+      ['OT-0045120', 'OT', 10, 'CL74/CA/CA/CA/OIB1', '07:12', true],
+      ['BR-551198', 'BR', 6, 'CL96/CD/CD/CD/OIB1', '07:25', true],
+      ['DE-88405', 'DE', 4, '', '07:41', false],
+      ['OT-0045123', 'OT', 3, '', '07:58', true],
+      ['BR-551200', 'BR', 20, 'CL75/CA/CA/CA/OIB3', '08:10', false],
+      ['OT-0045125', 'OT', 15, 'CL74/CA/CA/CA/OIB1', '08:22', true]
+    ];
+    const records = {};
+    const order = [];
+    seed.forEach(([id, type, qty, lv, time, urgent], n) => {
+      records[id] = { id, type, qty, lv, urgent, time, lotpn: ['PN D52-1184', 'LOT 24-0871', 'PN A31-0457', 'PN D52-2210', 'LOT 24-0903', 'PN B07-9912'][n], status: 'valide', checks: allTrue(type) };
+      order.unshift(id);
+    });
+    this.state = {
+      records, order, current: null, editing: false,
+      lvScan: '', lvMsg: '', lvMsgOk: true,
+      lvs: [
+        { code: 'CL96/CD/CD/CD/OIB1', at: Date.now() - 180 * 60000, permanent: false },
+        { code: 'CL36/CD/CD/CD/OIB3', at: Date.now() - 180 * 60000, permanent: false },
+        { code: 'CL74/CA/CA/CA/OIB1', at: Date.now() - 180 * 60000, permanent: false },
+        { code: 'CL75/CA/CA/CA/OIB3', at: Date.now() - 170 * 60000, permanent: false },
+        { code: 'PL16/HM/HM/HM/OIB3', at: Date.now() - 3 * 86400000, permanent: true },
+        { code: 'PL17/HM/HM/HM/OIB1', at: Date.now() - 3 * 86400000, permanent: true }
+      ],
+      scan: '', scanMsg: '', scanOk: false, lvWarn: '', splitting: false, lots: '',
+      rythmeOpen: false, histOpen: false,
+      chatOpen: false, chatInput: '', flow: null, escalate: false, msgs: [], tab: 'bot', idle: false, lastDiv: { divCed: '0210', divPren: 'MACS', mag: 'S001' },
+      chefMsgs: [{ from: 'chef', text: 'Ici ton chef d’équipe. Écris-moi si tu as besoin, je reçois ton message avec ton XA et ce que tu es en train de faire.' }]
+    };
+  }
+  upd(id, patch) {
+    this.setState({ records: { ...this.state.records, [id]: { ...this.state.records[id], ...patch } } });
+  }
+  open(id, editing) {
+    this.setState({ current: id, editing: !!editing, splitting: false, histOpen: false });
+  }
+  leaveCheck(nextId) {
+    const cur = this.state.records[this.state.current];
+    if (cur && cur.id !== nextId && missingLV(cur)) return cur.id;
+    return this.state.lvWarn;
+  }
+  ctx() {
+    const s = this.state;
+    const r = s.records[s.current];
+    if (!r) return { none: true };
+    const t = TYPES[r.type];
+    const k = t.steps.findIndex((st, j) => (st.lv ? !r.lv : !r.checks[j]));
+    return { r, t, step: k === -1 ? 'toutes les étapes faites' : 'étape ' + (k + 1) + ' (' + t.steps[k].label + ')' };
+  }
+  say(newMsgs, extra) {
+    this.setState(Object.assign({ msgs: this.state.msgs.concat(newMsgs).slice(-8), chatInput: '' }, extra || {}));
+  }
+  startFlow(key, userText) {
+    const f = FLOWS[key];
+    const me = userText ? [{ from: 'me', text: userText }] : [];
+    this.say(me.concat([{ from: 'bot', text: f.title + ' : on règle ça.\n1. ' + f.steps[0] }]), { flow: { key, i: 0 }, escalate: false });
+  }
+  stillStuck() {
+    const fl = this.state.flow; if (!fl) return;
+    const f = FLOWS[fl.key];
+    const me = [{ from: 'me', text: 'Toujours bloqué' }];
+    if (fl.i + 1 < f.steps.length) {
+      this.say(me.concat([{ from: 'bot', text: (fl.i + 2) + '. ' + f.steps[fl.i + 1] }]), { flow: { key: fl.key, i: fl.i + 1 } });
+    } else {
+      const c = this.ctx();
+      const where = c.none ? 'rien en cours' : c.r.id + ' (' + c.t.short + '), ' + c.step;
+      const summary = 'Message prêt pour ton chef :\n« ' + where + '. Problème : ' + f.title.toLowerCase() + '. Déjà essayé : ' + f.steps.length + ' solutions. »';
+      this.lastSummary = where + '. Problème : ' + f.title.toLowerCase() + '. Déjà essayé : ' + f.steps.length + ' solutions.';
+      this.say(me.concat([{ from: 'bot', text: 'Là, il faut ton chef. ' + summary }]), { flow: null, escalate: true });
+    }
+  }
+  fixed() {
+    this.say([{ from: 'me', text: 'C’est réglé' }, { from: 'bot', text: 'Parfait, tu peux reprendre. Je note la solution pour la prochaine fois.' }], { flow: null, escalate: false });
+  }
+  callChef() {
+    this.say([{ from: 'me', text: 'Prévenir mon chef' }, { from: 'bot', text: 'C’est envoyé : regarde l’onglet « Mon chef ».' }], { escalate: false });
+    this.sendChef(this.lastSummary || 'J’ai besoin d’aide.');
+  }
+  sendChef(text) {
+    if (!text || !text.trim()) return;
+    const c = this.ctx();
+    const where = c.none ? 'rien en cours' : c.r.id + ' · ' + c.step;
+    this.setState({ tab: 'chef', chatInput: '', chefMsgs: this.state.chefMsgs.concat([{ from: 'me', text: text + '\n— XA[…] · ' + where }]).slice(-8) });
+    clearTimeout(this.chefTimer);
+    this.chefTimer = setTimeout(() => {
+      this.setState({ chefMsgs: this.state.chefMsgs.concat([{ from: 'chef', text: 'Bien reçu, j’arrive. (réponse de démo)' }]).slice(-8) });
+    }, 2000);
+  }
+  componentDidMount() {
+    this.lastAct = Date.now();
+    this.idleTimer = setInterval(() => {
+      const min = this.props.idleMin ?? 10;
+      if (!this.state.idle && Date.now() - this.lastAct > min * 60000) this.setState({ idle: true });
+    }, 5000);
+  }
+  componentWillUnmount() { clearInterval(this.idleTimer); clearTimeout(this.chefTimer); }
+  ask(q) {
+    if (!q.trim()) return;
+    const t = q.toLowerCase();
+    const a = faq(t);
+    if (a) return this.say([{ from: 'me', text: q }, { from: 'bot', text: a }], { escalate: false });
+    const key = detectFlow(t);
+    if (key) return this.startFlow(key, q);
+    this.say([{ from: 'me', text: q }, { from: 'bot', text: 'Je n’ai pas encore la réponse. Choisis un problème ci-dessous, ou je prépare un message pour ton chef.' }], { escalate: true });
+  }
+  activeLvs() {
+    return this.state.lvs;
+  }
+  addLV(raw, fromMain) {
+    const code = (raw || '').trim().toUpperCase();
+    if (!code) return;
+    const extra = fromMain ? { scanOk: true, scanMsg: 'Lettre de voiture : ajoutée à « Mes lettres de voiture ».' } : {};
+    if (!parseLV(code)) return this.setState(Object.assign({ lvScan: '', lvMsg: code + ' : format de lettre de voiture non reconnu.', lvMsgOk: false }, extra));
+    if (this.activeLvs().some((l) => l.code === code)) return this.setState(Object.assign({ lvScan: '', lvMsg: code + ' est déjà dans ta liste.', lvMsgOk: true }, extra));
+    this.setState(Object.assign({ lvScan: '', lvMsgOk: true, lvMsg: code + ' ajoutée jusqu’à la fin du shift.', lvs: [{ code, at: Date.now(), permanent: false }].concat(this.state.lvs) }, extra));
+  }
+  doScan(raw) {
+    const s = this.state;
+    const code = (raw || '').trim().toUpperCase();
+    if (!code) return;
+    const prefix = code.slice(0, 2);
+    if (code.includes('/')) {
+      this.setState({ scan: '' });
+      return this.addLV(code, true);
+    }
+    const known = !!TYPES[prefix];
+    const type = known ? prefix : 'OT';
+    const t = TYPES[type];
+    const warn = this.leaveCheck(code);
+    if (s.records[code]) {
+      this.setState({ scan: '', scanOk: true, lvWarn: warn === code ? '' : warn, scanMsg: code + ' déjà traité aujourd’hui : ouvert en modification.' });
+      return this.open(code, s.records[code].status === 'valide');
+    }
+    const rec = { id: code, type, qty: '', lv: '', urgent: [...code].reduce((a, c) => a + c.charCodeAt(0), 0) % 2 === 0, time: nowHM(), status: 'en cours', checks: TYPES[type].steps.map(() => false) };
+    this.setState({
+      scan: '', scanOk: true, lvWarn: warn, scanMsg: known ? t.label + ' reconnu : process ' + t.short + ' chargé.' : 'Mode test : code accepté, traité comme ' + t.short + '. Change le type sur le colis si besoin.',
+      records: { ...s.records, [code]: rec }, order: [code].concat(s.order),
+      current: code, editing: false, splitting: false
+    });
+  }
+  renderVals() {
+    const s = this.state;
+    const quota = this.props.quota ?? 130;
+    const rec = s.records[s.current] || null;
+    const selT = rec ? TYPES[rec.type] : TYPES.OT;
+    const steps = rec ? selT.steps.map((st, k) => {
+      if (st.lv) {
+        const has = !!rec.lv;
+        const wrong = wrongLV(rec);
+        const key = keyOf(rec);
+        const choices = key ? this.activeLvs().filter((l) => fits(l.code, rec)) : [];
+        return { isLv: true, isCheck: false, label: (k + 1) + '. ' + st.label, tag: st.tag, lvValue: rec.lv,
+          profile: key ? PROFILES[key] : '… (indique d’abord la quantité : elle décide CD ou CA)',
+          wrong,
+          hasChoices: choices.length > 0,
+          noChoice: !!key && choices.length === 0,
+          noChoiceMsg: key ? 'Aucune caisse ' + PROFILES[key] + ' dans tes lettres de voiture. Scanne-la dans « Mes lettres de voiture ».' : '',
+          choices: choices.map((l) => {
+            const sel = l.code === rec.lv;
+            return { code: l.code, selected: sel,
+              bg: sel ? '#11622F' : '#FFFFFF', fg: sel ? '#FFFFFF' : '#15181D', line: sel ? '#11622F' : '#D1D5DB',
+              pick: () => this.setState({ lvWarn: s.lvWarn === rec.id ? '' : s.lvWarn, records: { ...s.records, [rec.id]: { ...rec, lv: l.code } } }) };
+          }),
+          bg: wrong ? '#FDECEC' : (has ? '#E7F6EC' : '#FFF7ED'), line: wrong ? '#B42318' : (has ? '#11622F' : '#D97706') };
+      }
+      const ok = !!rec.checks[k];
+      return { isCheck: true, isLv: false, label: (k + 1) + '. ' + st.label, tag: st.tag || '', hasTag: !!st.tag, ok,
+        bg: ok ? '#EEF3FD' : '#FFFFFF', line: ok ? '#1F5FD1' : '#D1D5DB', box: ok ? '#1F5FD1' : '#FFFFFF',
+        toggle: () => this.upd(rec.id, { checks: rec.checks.map((v, j) => (j === k ? !v : v)) }) };
+    }) : [];
+    const postesMissing = !!rec && rec.type === 'OT' && !rec.postes;
+    const allOk = rec ? selT.steps.every((st, j) => st.lv || rec.checks[j]) && !wrongLV(rec) && !postesMissing : false;
+    const qty = rec ? parseInt(rec.qty, 10) : NaN;
+    const maxPer = parseInt(s.lots, 10);
+    const splitInvalid = !(qty >= 2 && maxPer >= 1 && maxPer < qty);
+    const lots = splitInvalid ? 0 : Math.ceil(qty / maxPer);
+    const full = splitInvalid ? 0 : Math.floor(qty / maxPer);
+    const rest = splitInvalid ? 0 : qty % maxPer;
+    const all = s.order.map((id) => s.records[id]);
+    const done = all.filter((r) => r.status === 'valide').length;
+    const missing = all.filter(missingLV);
+    const elapsedMin = Math.max(1, (Date.now() - this.start) / 60000);
+    const row = (r) => {
+      const t = TYPES[r.type];
+      const miss = missingLV(r);
+      return {
+        id: r.id, time: r.time, tShort: t.short, tBg: t.bg, tFg: t.fg, missing: miss,
+        qtyText: r.qty === '' ? '—' : String(r.qty),
+        lotpn: r.lotpn || '—',
+        lvText: wrongLV(r) ? 'Mauvaise caisse' : (r.lv || 'Manquante'),
+        lvFg: wrongLV(r) ? '#B42318' : (miss ? '#8A3A0C' : '#374151'),
+        status: r.status === 'valide' ? 'Validé' : 'En cours',
+        bg: miss ? '#FFF7ED' : (r.id === s.current ? '#EEF3FD' : '#FFFFFF'),
+        line: miss ? '#D97706' : (r.id === s.current ? '#1F5FD1' : '#F3F4F6'),
+        edit: () => this.setState({ lvWarn: this.leaveCheck(r.id) === r.id ? '' : this.leaveCheck(r.id), scanMsg: '', current: r.id, editing: r.status === 'valide', splitting: false, histOpen: false })
+      };
+    };
+    let chips;
+    if (s.flow) chips = [
+      { q: 'C’est réglé', go: () => this.fixed(), bg: '#E7F6EC', fg: '#11622F' },
+      { q: 'Toujours bloqué', go: () => this.stillStuck(), bg: '#FDECEC', fg: '#B42318' }];
+    else if (s.escalate) chips = [{ q: 'Prévenir mon chef', go: () => this.callChef(), bg: '#15181D', fg: '#FFFFFF' }];
+    else chips = PROBLEMS.map(([q, key]) => ({ q, go: () => this.startFlow(key, q), bg: '#EEF3FD', fg: '#174AA6' }));
+    return {
+      quota, done,
+      remaining: Math.max(0, quota - done),
+      pct: Math.min(100, (done / quota) * 100).toFixed(1) + '%',
+      perHour: (done / (elapsedMin / 60)).toFixed(1).replace('.', ','),
+      perMin: (done / elapsedMin).toFixed(2).replace('.', ','),
+      elapsed: fmtDur(elapsedMin),
+      rythmeOpen: s.rythmeOpen,
+      rythmeLabel: s.rythmeOpen ? 'Masquer mon rythme' : 'Mon rythme',
+      toggleRythme: () => this.setState({ rythmeOpen: !s.rythmeOpen }),
+      missingCount: missing.length,
+      missingLabel: missing.length + (missing.length > 1 ? ' colis sans lettre de voiture' : ' colis sans lettre de voiture'),
+      openHist: () => this.setState({ histOpen: true }),
+      scan: s.scan, scanMsg: s.scanMsg,
+      scanMsgBg: s.scanOk ? '#E7F6EC' : '#FDECEC',
+      scanMsgFg: s.scanOk ? '#11622F' : '#B42318',
+      lvWarn: s.lvWarn,
+      fixLvWarn: () => this.setState({ current: s.lvWarn, editing: s.records[s.lvWarn].status === 'valide', lvWarn: '', splitting: false }),
+      dismissLv: () => this.setState({ lvWarn: '' }),
+      noCurrent: !rec, hasCurrent: !!rec,
+      rec: rec || { id: '' }, selT, steps,
+      editing: s.editing,
+      qtyValue: rec ? rec.qty : '',
+      lotpnValue: rec ? (rec.lotpn || '') : '',
+      isOT: !!rec && rec.type === 'OT',
+      typeSwitch: rec ? Object.keys(TYPES).map((k) => { const on = rec.type === k; return { label: TYPES[k].short, on,
+        bg: on ? '#15181D' : '#FFFFFF', fg: on ? '#FFFFFF' : '#15181D', line: on ? '#15181D' : '#D1D5DB',
+        go: () => this.upd(rec.id, { type: k, checks: TYPES[k].steps.map(() => false) }) }; }) : [],
+      otFields: rec && rec.type === 'OT' ? [
+        ['divCed', 'Division cédante', 'ex. 0210', 'last'],
+        ['divPren', 'Division prenante', 'ex. MACS', 'last'],
+        ['mag', 'Magasin prenant', 'ex. S001', 'last'],
+        ['commande', 'Numéro commande', 'Scanne la feuille', 'scan'],
+        ['otNum', 'Numéro OT', '', 'scan'],
+        ['postes', 'Poste(s) OT', 'À saisir par toi', 'manual']
+      ].map(([key, label, ph, kind]) => {
+        const value = key === 'otNum' ? (rec.otNum ?? rec.id.replace(/^OT-?/, '')) : (rec[key] ?? (kind === 'last' ? (s.lastDiv || {})[key] || '' : ''));
+        const empty = !value;
+        const badge = empty ? 'Obligatoire' : kind === 'scan' ? 'Scanné' : kind === 'manual' ? 'Saisi' : 'Comme le dernier';
+        return { key, label, ph, value, badge,
+          line: empty ? '#D97706' : '#D1D5DB',
+          bg: empty ? '#FFF7ED' : kind === 'last' ? '#F3F4F6' : '#E7F6EC',
+          fg: empty ? '#8A3A0C' : kind === 'last' ? '#374151' : '#11622F',
+          onChange: (e) => {
+            const v = e.target.value.toUpperCase();
+            this.setState({ records: { ...this.state.records, [rec.id]: { ...this.state.records[rec.id], [key]: v } },
+              lastDiv: kind === 'last' ? { ...(this.state.lastDiv || {}), [key]: v } : this.state.lastDiv });
+          } };
+      }) : [],
+      onLotpn: (e) => rec && this.upd(rec.id, { lotpn: e.target.value.toUpperCase() }),
+      urgText: rec && rec.urgent ? 'Pièce attendue · OIB1' : 'Pas pressé · OIB3',
+      urgBg: rec && rec.urgent ? '#FDECEC' : '#F3F4F6',
+      urgFg: rec && rec.urgent ? '#B42318' : '#374151',
+      endShift: () => this.setState({
+        lvs: s.lvs.filter((l) => l.permanent), current: null, editing: false, splitting: false, lvWarn: '',
+        lvMsgOk: true, lvMsg: 'Lettres de voiture du shift effacées.',
+        scanOk: true, scanMsg: 'Shift terminé : tes lettres de voiture sont effacées (sauf les permanentes) et ta session SAP est fermée. Le prochain se connecte avec son XA.'
+      }),
+      lvScan: s.lvScan,
+      lvMsg: s.lvMsg,
+      lvMsgFg: s.lvMsgOk ? '#11622F' : '#B42318',
+      onLvScan: (e) => this.setState({ lvScan: e.target.value }),
+      onLvKey: (e) => { if (e.key === 'Enter') this.addLV(e.target.value); },
+      addLvBtn: () => this.addLV(s.lvScan),
+      myLvs: this.activeLvs().map((l) => {
+        const pl = parseLV(l.code);
+        return {
+          code: l.code,
+          profile: (pl && PROFILES[pl.cat + '-' + pl.prio]) || 'type inconnu',
+          expiry: l.permanent ? 'permanente, verrouillée' : 'jusqu’à la fin du shift',
+          canRemove: !l.permanent,
+          locked: l.permanent,
+          removeLabel: 'Supprimer ' + l.code,
+          remove: () => !l.permanent && this.setState({ lvs: s.lvs.filter((x) => x.code !== l.code), lvMsgOk: true, lvMsg: l.code + ' supprimée.' })
+        };
+      }),
+      onQty: (e) => rec && this.upd(rec.id, { qty: e.target.value }),
+      showSteps: !!rec && !s.splitting,
+      notReady: !allOk,
+      actionLabel: wrongLV(rec) ? 'Mauvaise caisse : corrige avant de valider' : postesMissing ? 'Saisis le poste OT pour valider' : !allOk ? 'Coche les étapes pour valider' : (s.editing ? 'Enregistrer la modification' : selT.action),
+      splitting: s.splitting,
+      small: qty > 0 && qty <= 5,
+      lots: s.lots, splitInvalid,
+      maxChips: [2, 4, 10].map((n) => { const on = String(s.lots) === String(n); return { n, go: () => this.setState({ lots: n }), bg: on ? '#15181D' : '#FFFFFF', fg: on ? '#FFFFFF' : '#15181D', line: on ? '#15181D' : '#D1D5DB' }; }),
+      splitRecap: !(qty >= 2) ? 'Indique d’abord la quantité du colis.' : (splitInvalid
+        ? (s.lots === '' ? 'Indique le maximum par sachet : ça dépend de la destination.' : 'Le maximum par sachet doit être plus petit que la quantité (' + qty + ').')
+        : qty + ' pièces, ' + maxPer + ' max par sachet → ' + lots + ' sachets : ' + full + ' de ' + maxPer + (rest ? ' + 1 de ' + rest : '') + '. Soit ' + lots + ' gammes à sortir, l’écran fait les ' + lots + ' divisions dans SAP.'),
+      process: () => {
+        if (!rec || !allOk) return;
+        const miss = missingLV(rec);
+        this.setState({
+          records: { ...s.records, [rec.id]: { ...rec, status: 'valide' } },
+          current: null, editing: false,
+          scanOk: true,
+          scanMsg: rec.id + (s.editing ? ' modifié' : ' validé') + ' · envoyé à SAP. Scanne le suivant.',
+          lvWarn: miss ? rec.id : s.lvWarn
+        });
+      },
+      openSplit: () => this.setState({ splitting: true, lots: '' }),
+      cancelSplit: () => this.setState({ splitting: false }),
+      onLots: (e) => this.setState({ lots: e.target.value }),
+      confirmSplit: () => {
+        if (splitInvalid) return;
+        this.setState({ splitting: false, scanOk: true, scanMsg: rec.id + ' divisé en ' + lots + ' sachets de ' + maxPer + ' max · ' + lots + ' gammes à imprimer · envoyé à SAP (' + selT.splitSap + ').' });
+      },
+      last5: all.slice(0, 5).map(row),
+      hist: all.map(row),
+      histCount: all.length,
+      histOpen: s.histOpen,
+      histLabel: s.histOpen ? 'Masquer l’historique' : 'Tout mon historique (' + all.length + ')',
+      toggleHist: () => this.setState({ histOpen: !s.histOpen }),
+      chatOpen: s.chatOpen,
+      chatClosed: !s.chatOpen,
+      toggleChat: () => {
+        if (s.chatOpen) return this.setState({ chatOpen: false });
+        const c = this.ctx();
+        const text = c.none ? 'Rien en cours pour l’instant.\nQu’est-ce qui bloque ?' : 'Tu es sur ' + c.r.id + ' (' + c.t.short + '), ' + c.step + '.\nQu’est-ce qui bloque ?';
+        this.setState({ chatOpen: true, msgs: s.msgs.concat([{ from: 'bot', text }]).slice(-8) });
+      },
+      chatInput: s.chatInput,
+      onChat: (e) => this.setState({ chatInput: e.target.value }),
+      onChatKey: (e) => { if (e.key === 'Enter') (s.tab === 'chef' ? this.sendChef(e.target.value) : this.ask(e.target.value)); },
+      sendChat: () => (s.tab === 'chef' ? this.sendChef(s.chatInput) : this.ask(s.chatInput)),
+      chatSub: s.tab === 'chef' ? 'Chef d’équipe : [NOM] · il voit ton XA et ton colis' : 'Il voit ce que tu fais à l’écran',
+      chatPlaceholder: s.tab === 'chef' ? 'Message à ton chef…' : 'Explique ce qui bloque…',
+      tabs: [['bot', 'Assistant'], ['chef', 'Mon chef']].map(([k, label]) => ({
+        label, on: s.tab === k,
+        bg: s.tab === k ? '#15181D' : '#FFFFFF', fg: s.tab === k ? '#FFFFFF' : '#15181D', line: s.tab === k ? '#15181D' : '#D1D5DB',
+        go: () => this.setState({ tab: k })
+      })),
+      touch: () => { this.lastAct = Date.now(); },
+      idle: s.idle,
+      wake: () => { this.lastAct = Date.now(); this.setState({ idle: false }); },
+      sleepNow: () => this.setState({ idle: true }),
+      idleKeep: (() => { const c = this.ctx(); return c.none ? 'Rien en cours. Ton historique et tes lettres de voiture sont gardés.' : 'Ton travail est gardé : ' + c.r.id + ', ' + c.step + '. Rien n’est perdu.'; })(),
+      msgs: (s.tab === 'chef' ? s.chefMsgs : s.msgs).map((m) => ({
+        text: m.text,
+        align: m.from === 'me' ? 'flex-end' : 'flex-start',
+        bg: m.from === 'me' ? '#1F5FD1' : '#F3F4F6',
+        fg: m.from === 'me' ? '#FFFFFF' : '#15181D'
+      })),
+      chips: s.tab === 'chef' ? ['Tu peux venir ?', 'C’est urgent', 'C’est réglé, merci'].map((q) => ({ q, go: () => this.sendChef(q), bg: '#EEF3FD', fg: '#174AA6' })) : chips,
+      onScan: (e) => this.setState({ scan: e.target.value }),
+      onKey: (e) => { if (e.key === 'Enter') this.doScan(e.target.value); },
+      submitScan: () => this.doScan(s.scan)
+    };
+  }
+}
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(Component, { quota: 130, idleMin: 10 }));
+</script>
+</body>
+</html>

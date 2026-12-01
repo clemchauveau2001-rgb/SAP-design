@@ -454,12 +454,16 @@ function faq(t) {
 function fmtDur(min) { const h = Math.floor(min / 60); const m = Math.round(min % 60); return h + ' h ' + String(m).padStart(2, '0'); }
 function nowHM() { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
 function allTrue(type) { return TYPES[type].steps.map(() => true); }
-const PROFILES = { 'CD-OIB1': 'CD · pièce attendue', 'CD-OIB3': 'CD · pas pressé', 'CA-OIB1': 'CA (plus de 7 pièces) · pièce attendue', 'CA-OIB3': 'CA (plus de 7 pièces) · pas pressé', 'HM-OIB1': 'Hors module · pièce attendue', 'HM-OIB3': 'Hors module · pas pressé' };
-function prioOf(r) { return r.urgent ? 'OIB1' : 'OIB3'; }
-function catOf(r) { const q = parseInt(r.qty, 10); return q > 0 ? (q > 7 ? 'CA' : 'CD') : null; }
+const PROFILES = { 'CD-OIB1': 'CD · pièce attendue', 'CD-OIB3': 'CD · pas pressé', 'CA-OIB1': 'CA (plus de 7 pièces) · pièce attendue', 'CA-OIB3': 'CA (plus de 7 pièces) · pas pressé', 'HM-ITAR': 'Hors module · ITAR', 'CD-ITAR': 'CD · ITAR', 'CA-ITAR': 'CA · ITAR', 'HM-OIB1': 'Hors module · pièce attendue', 'HM-OIB3': 'Hors module · pas pressé' };
+const SEUIL_CAT = 7;
+const RULE_DEFAULTS = {};
+function rv(r) { return Object.assign({}, RULE_DEFAULTS, { prio: r.urgent ? 'OIB1' : 'OIB3' }, r); }
+function prioOf(r) { return rv(r).prio; }
+function ruleOf(r) { const q = parseInt(r.qty, 10); return q > 0 ? { code: q > SEUIL_CAT ? 'CA' : 'CD' } : {}; }
+function catOf(r) { const x = ruleOf(r); return x.code || null; }
 function keyOf(r) { const c = catOf(r); return c ? c + '-' + prioOf(r) : null; }
 function parseLV(v) { const p = String(v || '').split('/'); return p.length >= 3 ? { cat: p[1], prio: p[p.length - 1] } : null; }
-function fits(v, r) { const p = parseLV(v); const c = catOf(r); return !!p && !!c && p.cat === c && p.prio === prioOf(r); }
+function fits(v, r) { const p = parseLV(v); const c = catOf(r); return !!p && !!c && p.cat === c && (prioOf(r) === 'ITAR' || p.prio === prioOf(r)); }
 function wrongLV(r) { return !!r && !!r.lv && !!catOf(r) && !fits(r.lv, r); }
 function missingLV(r) { return !!r && TYPES[r.type].needsLV && !r.lv; }
 class Component extends DCLogic {
@@ -619,7 +623,7 @@ class Component extends DCLogic {
         const key = keyOf(rec);
         const choices = key ? this.activeLvs().filter((l) => fits(l.code, rec)) : [];
         return { isLv: true, isCheck: false, label: (k + 1) + '. ' + st.label, tag: st.tag, lvValue: rec.lv,
-          profile: key ? PROFILES[key] : '… (indique d’abord la quantité : elle décide CD ou CA)',
+          profile: key ? (PROFILES[key] || key) + (ruleOf(rec).clayette ? ' · ' + ruleOf(rec).clayette : '') : '… (indique d’abord la quantité et les caractéristiques)',
           wrong,
           hasChoices: choices.length > 0,
           noChoice: !!key && choices.length === 0,
@@ -638,7 +642,10 @@ class Component extends DCLogic {
         toggle: () => this.upd(rec.id, { checks: rec.checks.map((v, j) => (j === k ? !v : v)) }) };
     }) : [];
     const postesMissing = !!rec && rec.type === 'OT' && !rec.postes;
-    const allOk = rec ? selT.steps.every((st, j) => st.lv || rec.checks[j]) && !wrongLV(rec) && !postesMissing : false;
+    const R0 = rec ? ruleOf(rec) : {};
+    const splitMissing = !!rec && !!R0.max && parseInt(rec.qty, 10) > R0.max && !rec.divided;
+    const sensible = !!rec && !!R0.alert;
+    const allOk = rec ? selT.steps.every((st, j) => st.lv || rec.checks[j]) && !wrongLV(rec) && !postesMissing && !splitMissing && !sensible : false;
     const qty = rec ? parseInt(rec.qty, 10) : NaN;
     const maxPer = parseInt(s.lots, 10);
     const splitInvalid = !(qty >= 2 && maxPer >= 1 && maxPer < qty);
@@ -743,9 +750,9 @@ class Component extends DCLogic {
           } };
       }) : [],
       onLotpn: (e) => rec && this.upd(rec.id, { lotpn: e.target.value.toUpperCase() }),
-      urgText: rec && rec.urgent ? 'Pièce attendue · OIB1' : 'Pas pressé · OIB3',
-      urgBg: rec && rec.urgent ? '#FDECEC' : '#F3F4F6',
-      urgFg: rec && rec.urgent ? '#B42318' : '#374151',
+      urgText: !rec ? '' : prioOf(rec) === 'OIB1' ? 'Pièce attendue · OIB1' : prioOf(rec) === 'ITAR' ? 'ITAR' : 'Pas pressé · OIB3',
+      urgBg: rec && prioOf(rec) !== 'OIB3' ? '#FDECEC' : '#F3F4F6',
+      urgFg: rec && prioOf(rec) !== 'OIB3' ? '#B42318' : '#374151',
       endShift: () => this.setState({
         lvs: s.lvs.filter((l) => l.permanent), current: null, editing: false, splitting: false, lvWarn: '',
         lvMsgOk: true, lvMsg: 'Lettres de voiture du shift effacées.',
@@ -772,7 +779,7 @@ class Component extends DCLogic {
       onQty: (e) => rec && this.upd(rec.id, { qty: e.target.value }),
       showSteps: !!rec && !s.splitting,
       notReady: !allOk,
-      actionLabel: wrongLV(rec) ? 'Mauvaise caisse : corrige avant de valider' : postesMissing ? 'Saisis le poste OT pour valider' : !allOk ? 'Coche les étapes pour valider' : (s.editing ? 'Enregistrer la modification' : selT.action),
+      actionLabel: sensible ? 'Colis sensible : attends un responsable' : splitMissing ? 'Division obligatoire avant validation' : wrongLV(rec) ? 'Mauvaise caisse : corrige avant de valider' : postesMissing ? 'Saisis le poste OT pour valider' : !allOk ? 'Coche les étapes pour valider' : (s.editing ? 'Enregistrer la modification' : selT.action),
       splitting: s.splitting,
       small: qty > 0 && qty <= 5,
       lots: s.lots, splitInvalid,
@@ -796,6 +803,7 @@ class Component extends DCLogic {
       onLots: (e) => this.setState({ lots: e.target.value }),
       confirmSplit: () => {
         if (splitInvalid) return;
+        this.upd(rec.id, { divided: true });
         this.setState({ splitting: false, scanOk: true, scanMsg: rec.id + ' divisé en ' + lots + ' sachets de ' + maxPer + ' max · ' + lots + ' gammes à imprimer · envoyé à SAP (' + selT.splitSap + ').' });
       },
       last5: all.slice(0, 5).map(row),

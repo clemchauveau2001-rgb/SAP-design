@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@600;700&amp;family=IBM+Plex+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#E9E7E1}
-a{color:#121212}a:hover{color:#121212}
+body{margin:0;background:#E6E9ED}
+a{color:#0E2A4F}a:hover{color:#0E2A4F}
 button{font-family:inherit;cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.45}
 input{font-family:inherit}
@@ -22,19 +22,19 @@ input{font-family:inherit}
 <body>
 <div id="root"></div>
 <template id="tpl">
-<div onPointerDown="{{touch}}" onKeyDown="{{touch}}" style="min-height: 100vh; background: #E9E7E1; color: #121212; font-family: 'IBM Plex Sans', system-ui, sans-serif; box-sizing: border-box; padding: 24px 24px 110px">
+<div onPointerDown="{{touch}}" onKeyDown="{{touch}}" style="min-height: 100vh; background: #E6E9ED; color: #0E2A4F; font-family: 'IBM Plex Sans', system-ui, sans-serif; box-sizing: border-box; padding: 24px 24px 110px">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
 
-<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; background: #121212; color: #FFFFFF; padding: 18px 20px; border-bottom: 6px solid #FFCC00">
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; background: #0E2A4F; color: #FFFFFF; padding: 18px 20px; border-bottom: 6px solid #5B9BD5">
 <div>
-<h1 style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'IBM Plex Sans Condensed', sans-serif; font-size: 30px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em"><span aria-hidden="true" style="width: 16px; height: 16px; background: #FFCC00"></span>Poste Colis</h1>
-<p style="margin: 6px 0 0; font-size: 13px; color: #BDB8AE; font-family: 'IBM Plex Mono', monospace">Un seul scan pour tout · SAP reste le système officiel : cet écran ne garde rien, il envoie tout à SAP</p>
+<h1 style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'IBM Plex Sans Condensed', sans-serif; font-size: 30px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em"><span aria-hidden="true" style="width: 16px; height: 16px; background: #5B9BD5"></span>Poste Colis</h1>
+<p style="margin: 6px 0 0; font-size: 13px; color: #B7C2CF; font-family: 'IBM Plex Mono', monospace">Un seul scan pour tout · SAP reste le système officiel : cet écran ne garde rien, il envoie tout à SAP</p>
 </div>
 <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
-<span style="font-size: 13px; color: #BDB8AE; font-family: 'IBM Plex Mono', monospace">XA[…] · SHIFT MATIN</span>
+<span style="font-size: 13px; color: #B7C2CF; font-family: 'IBM Plex Mono', monospace">XA[…] · SHIFT MATIN</span>
 <button onClick="{{endShift}}" style="height: 44px; padding: 0 14px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; background: transparent; color: #FFFFFF; border: 1.5px solid #FFFFFF; border-radius: 0">Fin de shift</button>
 <sc-if value="{{missingCount}}" hint-placeholder-val="{{ 1 }}">
-<button onClick="{{openHist}}" style="height: 44px; padding: 0 16px; font-size: 14px; font-weight: 600; background: #FFCC00; color: #121212; border: 0; border-radius: 0; text-transform: uppercase; letter-spacing: .04em; font-size: 13px">{{missingLabel}}</button>
+<button onClick="{{openHist}}" style="height: 44px; padding: 0 16px; font-size: 14px; font-weight: 600; background: #FFFFFF; color: #0E2A4F; border: 0; border-radius: 0; text-transform: uppercase; letter-spacing: .04em; font-size: 13px">{{missingLabel}}</button>
 </sc-if>
 <button onClick="{{toggleRank}}" style="height: 44px; padding: 0 14px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; background: transparent; color: #FFFFFF; border: 1.5px solid #FFFFFF; border-radius: 0; display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"></path><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"></path></svg>{{rankLabel}}</button>
 <button onClick="{{toggleRythme}}" style="height: 44px; padding: 0 14px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; background: transparent; color: #FFFFFF; border: 1.5px solid #FFFFFF; border-radius: 0; display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>{{rythmeLabel}}</button>
@@ -42,44 +42,44 @@ input{font-family:inherit}
 </header>
 
 <sc-if value="{{rythmeOpen}}" hint-placeholder-val="{{ false }}">
-<section aria-label="Mon rythme" style="background: #FFFFFF; border: 1.5px solid #121212; border-radius: 0; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<section aria-label="Mon rythme" style="background: #FFFFFF; border: 1.5px solid #0E2A4F; border-radius: 0; padding: 20px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px">
-<div><div style="font-size: 13px; color: #4A4740">Traités aujourd'hui</div><div style="font-family: 'IBM Plex Sans Condensed', sans-serif; letter-spacing: -.01em; font-size: 34px; font-weight: 700">{{done}} <span style="font-size: 18px; color: #5E5A52; font-weight: 500">/ {{quota}}</span></div></div>
-<div><div style="font-size: 13px; color: #4A4740">Par heure</div><div style="font-family: 'IBM Plex Sans Condensed', sans-serif; letter-spacing: -.01em; font-size: 34px; font-weight: 700">{{perHour}}</div></div>
-<div><div style="font-size: 13px; color: #4A4740">Par minute</div><div style="font-family: 'IBM Plex Sans Condensed', sans-serif; letter-spacing: -.01em; font-size: 34px; font-weight: 700">{{perMin}}</div></div>
-<div><div style="font-size: 13px; color: #4A4740">Reste à faire</div><div style="font-family: 'IBM Plex Sans Condensed', sans-serif; letter-spacing: -.01em; font-size: 34px; font-weight: 700">{{remaining}}</div></div>
+<div><div style="font-size: 13px; color: #46505C">Traités aujourd'hui</div><div style="font-family: 'IBM Plex Sans Condensed', sans-serif; letter-spacing: -.01em; font-size: 34px; font-weight: 700">{{done}} <span style="font-size: 18px; color: #56606B; font-weight: 500">/ {{quota}}</span></div></div>
+<div><div style="font-size: 13px; color: #46505C">Par heure</div><div style="font-family: 'IBM Plex Sans Condensed', sans-serif; letter-spacing: -.01em; font-size: 34px; font-weight: 700">{{perHour}}</div></div>
+<div><div style="font-size: 13px; color: #46505C">Par minute</div><div style="font-family: 'IBM Plex Sans Condensed', sans-serif; letter-spacing: -.01em; font-size: 34px; font-weight: 700">{{perMin}}</div></div>
+<div><div style="font-size: 13px; color: #46505C">Reste à faire</div><div style="font-family: 'IBM Plex Sans Condensed', sans-serif; letter-spacing: -.01em; font-size: 34px; font-weight: 700">{{remaining}}</div></div>
 </div>
-<div style="height: 10px; background: #C9C5BC; border-radius: 0; overflow: hidden"><div style="height: 10px; background: #121212; border-radius: 0; width: {{pct}}"></div></div>
-<p style="margin: 0; font-size: 13px; color: #4A4740">Calculé sur {{elapsed}} de poste. Visible seulement quand tu cliques.</p>
+<div style="height: 10px; background: #C3CAD3; border-radius: 0; overflow: hidden"><div style="height: 10px; background: #0E2A4F; border-radius: 0; width: {{pct}}"></div></div>
+<p style="margin: 0; font-size: 13px; color: #46505C">Calculé sur {{elapsed}} de poste. Visible seulement quand tu cliques.</p>
 </section>
 </sc-if>
 
 <sc-if value="{{rankOpen}}" hint-placeholder-val="{{ false }}">
-<section aria-label="Classement de la semaine" style="background: #FFFFFF; border: 1.5px solid #121212; border-radius: 0; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<section aria-label="Classement de la semaine" style="background: #FFFFFF; border: 1.5px solid #0E2A4F; border-radius: 0; padding: 20px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px">
 <h2 style="margin: 0; font-size: 18px; font-weight: 700">Classement de la semaine</h2>
-<span style="font-size: 13px; color: #4A4740">Le top 3 gagne 1 point Daher en fin de semaine · tous shifts confondus</span>
+<span style="font-size: 13px; color: #46505C">Le top 3 gagne 1 point Daher en fin de semaine · tous shifts confondus</span>
 </div>
-<p style="margin: 0; font-size: 14px; color: #2E2C28">Seuls les colis <strong>validés sans erreur</strong> comptent (bonne caisse, lettre de voiture mise). Aller vite en faisant des erreurs ne fait pas gagner.</p>
+<p style="margin: 0; font-size: 14px; color: #2B3540">Seuls les colis <strong>validés sans erreur</strong> comptent (bonne caisse, lettre de voiture mise). Aller vite en faisant des erreurs ne fait pas gagner.</p>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <sc-for list="{{ranking}}" as="rk" hint-placeholder-count="6">
 <div style="display: grid; grid-template-columns: 40px minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 52px; padding: 6px 12px; border-radius: 0; font-size: 15px; background: {{rk.bg}}; border: 2px solid {{rk.line}}">
 <span style="font-family: 'IBM Plex Sans Condensed', sans-serif; letter-spacing: -.01em; font-size: 20px; font-weight: 700; color: {{rk.medal}}">{{rk.pos}}</span>
 <span style="font-weight: {{rk.weight}}">{{rk.name}}</span>
-<span style="color: #2E2C28">{{rk.ok}} sans erreur cette semaine</span>
-<span style="color: #4A4740; font-size: 14px">{{rk.total}} pts Daher au total</span>
+<span style="color: #2B3540">{{rk.ok}} sans erreur cette semaine</span>
+<span style="color: #46505C; font-size: 14px">{{rk.total}} pts Daher au total</span>
 <span style="justify-self: end; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 0; background: {{rk.badgeBg}}; color: {{rk.badgeFg}}">{{rk.badge}}</span>
 </div>
 </sc-for>
 </div>
-<p style="margin: 0; font-size: 13px; color: #4A4740">Démo : collègues fictifs. Chacun peut choisir de ne pas apparaître dans le classement.</p>
+<p style="margin: 0; font-size: 13px; color: #46505C">Démo : collègues fictifs. Chacun peut choisir de ne pas apparaître dans le classement.</p>
 </section>
 </sc-if>
-<section style="background: #FFFFFF; border: 3px solid #121212; border-radius: 0; padding: 20px; box-shadow: 8px 8px 0 #FFCC00; display: flex; flex-direction: column; gap: 12px">
+<section style="background: #FFFFFF; border: 3px solid #0E2A4F; border-radius: 0; padding: 20px; box-shadow: 8px 8px 0 #9FB3C8; display: flex; flex-direction: column; gap: 12px">
 <label for="scan" style="font-family: 'IBM Plex Sans Condensed', sans-serif; font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: .01em">Scanne un OT, un BR ou un colis allemand</label>
 <div style="display: flex; gap: 10px; flex-wrap: wrap">
-<input id="scan" autoFocus="{{ true }}" value="{{scan}}" onChange="{{onScan}}" onKeyDown="{{onKey}}" placeholder="Le code arrive ici tout seul" style="flex: 1 1 240px; height: 60px; box-sizing: border-box; padding: 0 18px; font-size: 22px; font-family: 'IBM Plex Mono', monospace; border: 2px solid #121212; border-radius: 0; color: #121212; background: #FFFFFF">
-<button onClick="{{submitScan}}" style="height: 60px; padding: 0 24px; font-size: 16px; font-weight: 600; background: #121212; color: #FFFFFF; border: 0; border-radius: 0">OK</button>
+<input id="scan" autoFocus="{{ true }}" value="{{scan}}" onChange="{{onScan}}" onKeyDown="{{onKey}}" placeholder="Le code arrive ici tout seul" style="flex: 1 1 240px; height: 60px; box-sizing: border-box; padding: 0 18px; font-size: 22px; font-family: 'IBM Plex Mono', monospace; border: 2px solid #0E2A4F; border-radius: 0; color: #0E2A4F; background: #FFFFFF">
+<button onClick="{{submitScan}}" style="height: 60px; padding: 0 24px; font-size: 16px; font-weight: 600; background: #0E2A4F; color: #FFFFFF; border: 0; border-radius: 0">OK</button>
 </div>
 <sc-if value="{{scanMsg}}" hint-placeholder-val="{{ false }}">
 <p style="margin: 0; padding: 10px 14px; border-radius: 0; font-size: 15px; font-weight: 500; background: {{scanMsgBg}}; color: {{scanMsgFg}}">{{scanMsg}}</p>
@@ -89,17 +89,17 @@ input{font-family:inherit}
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C24E00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"></path><path d="M12 10v5M12 18h.01"></path></svg>
 <span style="flex: 1 1 260px; font-size: 15px; font-weight: 500; color: #7A3300"><strong>{{lvWarn}}</strong> n'a pas de lettre de voiture. Tu peux continuer, il reste dans la liste à compléter.</span>
 <button onClick="{{fixLvWarn}}" style="height: 44px; padding: 0 16px; font-size: 14px; font-weight: 600; background: #C24E00; color: #FFFFFF; border: 0; border-radius: 0">L'ajouter maintenant</button>
-<button onClick="{{dismissLv}}" style="height: 44px; padding: 0 16px; font-size: 14px; font-weight: 600; background: #FFFFFF; color: #121212; border: 2px solid #121212; border-radius: 0">Plus tard</button>
+<button onClick="{{dismissLv}}" style="height: 44px; padding: 0 16px; font-size: 14px; font-weight: 600; background: #FFFFFF; color: #0E2A4F; border: 2px solid #0E2A4F; border-radius: 0">Plus tard</button>
 </div>
 </sc-if>
-<p style="margin: 0; font-size: 13px; color: #4A4740">Mode test : tout code scanné est accepté. Démo : scanne OT-0045200, mets une quantité, puis choisis sa lettre de voiture. Scanne ensuite BR-551210 sans en choisir pour voir l'alerte.</p>
-<button onClick="{{sleepNow}}" style="align-self: flex-start; height: 40px; padding: 0 14px; font-size: 13px; font-weight: 600; background: #FFFFFF; color: #121212; border: 2px solid #121212; border-radius: 0">Démo : tester la mise en veille</button>
+<p style="margin: 0; font-size: 13px; color: #46505C">Mode test : tout code scanné est accepté. Démo : scanne OT-0045200, mets une quantité, puis choisis sa lettre de voiture. Scanne ensuite BR-551210 sans en choisir pour voir l'alerte.</p>
+<button onClick="{{sleepNow}}" style="align-self: flex-start; height: 40px; padding: 0 14px; font-size: 13px; font-weight: 600; background: #FFFFFF; color: #0E2A4F; border: 2px solid #0E2A4F; border-radius: 0">Démo : tester la mise en veille</button>
 </section>
 
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
-<section style="flex: 999 1 520px; min-width: 0; background: #FFFFFF; border: 1.5px solid #121212; border-radius: 0; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<section style="flex: 999 1 520px; min-width: 0; background: #FFFFFF; border: 1.5px solid #0E2A4F; border-radius: 0; padding: 20px; display: flex; flex-direction: column; gap: 14px">
 <sc-if value="{{noCurrent}}" hint-placeholder-val="{{ false }}">
-<div style="padding: 40px 20px; text-align: center; color: #4A4740; font-size: 16px">Rien en cours. Scanne un OT, un BR ou un colis allemand pour commencer.</div>
+<div style="padding: 40px 20px; text-align: center; color: #46505C; font-size: 16px">Rien en cours. Scanne un OT, un BR ou un colis allemand pour commencer.</div>
 </sc-if>
 <sc-if value="{{hasCurrent}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px">
@@ -108,63 +108,63 @@ input{font-family:inherit}
 <div style="font-family: 'IBM Plex Sans Condensed', sans-serif; letter-spacing: -.01em; font-size: 30px; font-weight: 700">{{rec.id}}</div>
 </div>
 <sc-if value="{{editing}}" hint-placeholder-val="{{ false }}">
-<span style="font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 0; background: #E9E7E1; color: #2E2C28">Modification d'un colis déjà validé</span>
+<span style="font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 0; background: #E6E9ED; color: #2B3540">Modification d'un colis déjà validé</span>
 </sc-if>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
-<span style="font-size: 13px; color: #4A4740">Mode test · type :</span>
+<span style="font-size: 13px; color: #46505C">Mode test · type :</span>
 <sc-for list="{{typeSwitch}}" as="ts" hint-placeholder-count="3">
 <button onClick="{{ts.go}}" aria-pressed="{{ts.on}}" style="min-height: 40px; padding: 0 12px; font-size: 13px; font-weight: 600; border-radius: 0; background: {{ts.bg}}; color: {{ts.fg}}; border: 2px solid {{ts.line}}">{{ts.label}}</button>
 </sc-for>
 </div>
-<p style="margin: 0; padding: 10px 14px; background: #E9E7E1; border-radius: 0; font-size: 14px; color: #2E2C28">Derrière, dans SAP : <strong style="color: #121212">{{selT.sap}}</strong></p>
+<p style="margin: 0; padding: 10px 14px; background: #E6E9ED; border-radius: 0; font-size: 14px; color: #2B3540">Derrière, dans SAP : <strong style="color: #0E2A4F">{{selT.sap}}</strong></p>
 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
 <label for="qty" style="font-size: 15px; font-weight: 600">Quantité</label>
-<input id="qty" type="number" min="1" value="{{qtyValue}}" onChange="{{onQty}}" style="height: 48px; width: 120px; box-sizing: border-box; padding: 0 14px; font-size: 18px; border: 2px solid #121212; border-radius: 0">
-<span style="font-size: 14px; color: #4A4740">pièces</span>
+<input id="qty" type="number" min="1" value="{{qtyValue}}" onChange="{{onQty}}" style="height: 48px; width: 120px; box-sizing: border-box; padding: 0 14px; font-size: 18px; border: 2px solid #0E2A4F; border-radius: 0">
+<span style="font-size: 14px; color: #46505C">pièces</span>
 <span style="font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 0; background: {{urgBg}}; color: {{urgFg}}">{{urgText}}</span>
 </div>
 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
 <label for="lotpn" style="font-size: 15px; font-weight: 600">N° de lot ou PN</label>
-<input id="lotpn" value="{{lotpnValue}}" onChange="{{onLotpn}}" placeholder="Scanne ou tape le n°" style="flex: 0 1 280px; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 14px; font-size: 16px; font-family: 'IBM Plex Mono', ui-monospace, monospace; border: 2px solid #121212; border-radius: 0">
+<input id="lotpn" value="{{lotpnValue}}" onChange="{{onLotpn}}" placeholder="Scanne ou tape le n°" style="flex: 0 1 280px; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 14px; font-size: 16px; font-family: 'IBM Plex Mono', ui-monospace, monospace; border: 2px solid #0E2A4F; border-radius: 0">
 </div>
 <sc-if value="{{isOT}}" hint-placeholder-val="{{ false }}">
-<div style="border: 1.5px solid #121212; border-radius: 0; overflow: hidden">
-<div style="padding: 10px 14px; background: #E9E7E1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px">
+<div style="border: 1.5px solid #0E2A4F; border-radius: 0; overflow: hidden">
+<div style="padding: 10px 14px; background: #E6E9ED; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px">
 <strong style="font-size: 14px">Rempli pour toi dans SAP · Transfert de stock inter-divisions</strong>
-<span style="font-size: 12px; color: #4A4740">écran « SPC »</span>
+<span style="font-size: 12px; color: #46505C">écran « SPC »</span>
 </div>
 <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; gap: 8px 12px; align-items: center; padding: 12px 14px; font-size: 14px">
 <sc-for list="{{otFields}}" as="f" hint-placeholder-count="6">
-<label for="{{f.key}}" style="color: #2E2C28">{{f.label}}</label>
+<label for="{{f.key}}" style="color: #2B3540">{{f.label}}</label>
 <input id="{{f.key}}" value="{{f.value}}" onChange="{{f.onChange}}" placeholder="{{f.ph}}" style="min-width: 0; height: 40px; box-sizing: border-box; padding: 0 10px; font-size: 15px; font-family: 'IBM Plex Mono', ui-monospace, monospace; border: 2px solid {{f.line}}; border-radius: 0">
 <span style="justify-self: start; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 0; background: {{f.bg}}; color: {{f.fg}}">{{f.badge}}</span>
 </sc-for>
 </div>
-<p style="margin: 0; padding: 0 14px 12px; font-size: 13px; color: #4A4740">Le numéro de commande se scanne sur la feuille du colis. Le poste OT est à saisir par toi : sans lui, l’OT ne peut pas être validé. Les divisions et le magasin reprennent ta dernière saisie : vérifie-les.</p>
+<p style="margin: 0; padding: 0 14px 12px; font-size: 13px; color: #46505C">Le numéro de commande se scanne sur la feuille du colis. Le poste OT est à saisir par toi : sans lui, l’OT ne peut pas être validé. Les divisions et le magasin reprennent ta dernière saisie : vérifie-les.</p>
 </div>
 </sc-if>
 
 <sc-if value="{{showSteps}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #121212; text-transform: uppercase; letter-spacing: .08em">Étapes et contrôles</h3>
+<h3 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #0E2A4F; text-transform: uppercase; letter-spacing: .08em">Étapes et contrôles</h3>
 <sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
 <sc-if value="{{st.isCheck}}" hint-placeholder-val="{{ true }}">
-<button onClick="{{st.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 8px 12px; text-align: left; font-size: 15px; color: #121212; background: {{st.bg}}; border: 2px solid {{st.line}}; border-radius: 0">
+<button onClick="{{st.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 8px 12px; text-align: left; font-size: 15px; color: #0E2A4F; background: {{st.bg}}; border: 2px solid {{st.line}}; border-radius: 0">
 <span style="flex: 0 0 24px; height: 24px; border-radius: 0; display: flex; align-items: center; justify-content: center; background: {{st.box}}; border: 2px solid {{st.line}}">
 <sc-if value="{{st.ok}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></sc-if>
 </span>
 <span style="flex: 1 1 auto">{{st.label}}</span>
-<sc-if value="{{st.hasTag}}" hint-placeholder-val="{{ true }}"><span style="flex: 0 0 auto; font-size: 12px; font-weight: 600; font-family: 'IBM Plex Mono', ui-monospace, monospace; padding: 3px 8px; border-radius: 0; background: #E9E7E1; color: #2E2C28">{{st.tag}}</span></sc-if>
+<sc-if value="{{st.hasTag}}" hint-placeholder-val="{{ true }}"><span style="flex: 0 0 auto; font-size: 12px; font-weight: 600; font-family: 'IBM Plex Mono', ui-monospace, monospace; padding: 3px 8px; border-radius: 0; background: #E6E9ED; color: #2B3540">{{st.tag}}</span></sc-if>
 </button>
 </sc-if>
 <sc-if value="{{st.isLv}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 10px; padding: 10px 12px; border-radius: 0; background: {{st.bg}}; border: 2px solid {{st.line}}">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center">
 <span style="font-size: 15px">{{st.label}}</span>
-<span style="font-size: 12px; font-weight: 600; font-family: 'IBM Plex Mono', ui-monospace, monospace; padding: 3px 8px; border-radius: 0; background: #E9E7E1; color: #2E2C28">{{st.tag}}</span>
+<span style="font-size: 12px; font-weight: 600; font-family: 'IBM Plex Mono', ui-monospace, monospace; padding: 3px 8px; border-radius: 0; background: #E6E9ED; color: #2B3540">{{st.tag}}</span>
 </div>
-<div style="font-size: 14px; color: #2E2C28">Ce colis va dans une caisse <strong>{{st.profile}}</strong>. Choisis-la dans tes lettres de voiture :</div>
+<div style="font-size: 14px; color: #2B3540">Ce colis va dans une caisse <strong>{{st.profile}}</strong>. Choisis-la dans tes lettres de voiture :</div>
 <sc-if value="{{st.hasChoices}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{st.choices}}" as="ch" hint-placeholder-count="2">
@@ -182,8 +182,8 @@ input{font-family:inherit}
 </sc-if>
 </sc-for>
 </div>
-<button onClick="{{process}}" disabled="{{notReady}}" style="height: 56px; font-size: 17px; font-weight: 600; background: #FFCC00; color: #121212; border: 2px solid #121212; border-radius: 0; text-transform: uppercase; letter-spacing: .03em">{{actionLabel}}</button>
-<button onClick="{{openSplit}}" style="height: 48px; font-size: 15px; font-weight: 600; background: #FFFFFF; color: #121212; border: 2px solid #121212; border-radius: 0">Diviser…</button>
+<button onClick="{{process}}" disabled="{{notReady}}" style="height: 56px; font-size: 17px; font-weight: 600; background: #1F64B5; color: #FFFFFF; border: 2px solid #0E2A4F; border-radius: 0; text-transform: uppercase; letter-spacing: .03em">{{actionLabel}}</button>
+<button onClick="{{openSplit}}" style="height: 48px; font-size: 15px; font-weight: 600; background: #FFFFFF; color: #0E2A4F; border: 2px solid #0E2A4F; border-radius: 0">Diviser…</button>
 </sc-if>
 
 <sc-if value="{{splitting}}" hint-placeholder-val="{{ false }}">
@@ -193,73 +193,73 @@ input{font-family:inherit}
 <sc-if value="{{small}}" hint-placeholder-val="{{ false }}">
 <p style="margin: 0; font-size: 14px; color: #7A3300">Petit colis ({{qtyValue}} pièces) : une division est rarement nécessaire. Vérifie avant de confirmer.</p>
 </sc-if>
-<label for="lots" style="font-size: 14px; color: #2E2C28">Pièces max par sachet (norme de la destination)</label>
-<input id="lots" type="number" min="1" value="{{lots}}" onChange="{{onLots}}" style="height: 48px; box-sizing: border-box; padding: 0 14px; font-size: 18px; border: 2px solid #121212; border-radius: 0; width: 140px">
-<p style="margin: 0; font-size: 14px; color: #2E2C28">{{splitRecap}}</p>
+<label for="lots" style="font-size: 14px; color: #2B3540">Pièces max par sachet (norme de la destination)</label>
+<input id="lots" type="number" min="1" value="{{lots}}" onChange="{{onLots}}" style="height: 48px; box-sizing: border-box; padding: 0 14px; font-size: 18px; border: 2px solid #0E2A4F; border-radius: 0; width: 140px">
+<p style="margin: 0; font-size: 14px; color: #2B3540">{{splitRecap}}</p>
 <div style="display: flex; gap: 10px; flex-wrap: wrap">
 <button onClick="{{confirmSplit}}" disabled="{{splitInvalid}}" style="height: 48px; padding: 0 18px; font-size: 15px; font-weight: 600; background: #C24E00; color: #FFFFFF; border: 0; border-radius: 0">Confirmer la division</button>
-<button onClick="{{cancelSplit}}" style="height: 48px; padding: 0 18px; font-size: 15px; font-weight: 600; background: #FFFFFF; color: #121212; border: 2px solid #121212; border-radius: 0">Annuler</button>
+<button onClick="{{cancelSplit}}" style="height: 48px; padding: 0 18px; font-size: 15px; font-weight: 600; background: #FFFFFF; color: #0E2A4F; border: 2px solid #0E2A4F; border-radius: 0">Annuler</button>
 </div>
 </div>
 </sc-if>
 </sc-if>
 </section>
 
-<section style="flex: 1 1 340px; background: #FFFFFF; border: 1.5px solid #121212; border-radius: 0; padding: 20px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #121212">Mes lettres de voiture</h2>
-<p style="margin: 0; font-size: 13px; color: #4A4740">Scanne les caisses que tu as avec toi. Elles sont à toi seul (ton XA) et s'effacent à la fin de ton shift, sauf les permanentes (cadenas), qu'on ne peut pas supprimer.</p>
+<section style="flex: 1 1 340px; background: #FFFFFF; border: 1.5px solid #0E2A4F; border-radius: 0; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #0E2A4F">Mes lettres de voiture</h2>
+<p style="margin: 0; font-size: 13px; color: #46505C">Scanne les caisses que tu as avec toi. Elles sont à toi seul (ton XA) et s'effacent à la fin de ton shift, sauf les permanentes (cadenas), qu'on ne peut pas supprimer.</p>
 <div style="display: flex; gap: 8px">
 <label for="lvscan" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Scanner une lettre de voiture</label>
-<input id="lvscan" value="{{lvScan}}" onChange="{{onLvScan}}" onKeyDown="{{onLvKey}}" placeholder="ex. CL111/CD/CD/CD/OIB1" style="flex: 1 1 auto; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 12px; font-size: 15px; font-family: 'IBM Plex Mono', ui-monospace, monospace; border: 2px solid #121212; border-radius: 0; background: #F4F2EE">
-<button onClick="{{addLvBtn}}" style="height: 48px; padding: 0 16px; font-size: 15px; font-weight: 600; background: #121212; color: #FFFFFF; border: 0; border-radius: 0">Ajouter</button>
+<input id="lvscan" value="{{lvScan}}" onChange="{{onLvScan}}" onKeyDown="{{onLvKey}}" placeholder="ex. CL111/CD/CD/CD/OIB1" style="flex: 1 1 auto; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 12px; font-size: 15px; font-family: 'IBM Plex Mono', ui-monospace, monospace; border: 2px solid #0E2A4F; border-radius: 0; background: #F3F5F7">
+<button onClick="{{addLvBtn}}" style="height: 48px; padding: 0 16px; font-size: 15px; font-weight: 600; background: #0E2A4F; color: #FFFFFF; border: 0; border-radius: 0">Ajouter</button>
 </div>
 <sc-if value="{{lvMsg}}" hint-placeholder-val="{{ false }}">
 <p style="margin: 0; font-size: 14px; font-weight: 500; color: {{lvMsgFg}}">{{lvMsg}}</p>
 </sc-if>
 <sc-for list="{{myLvs}}" as="l" hint-placeholder-count="4">
-<div style="display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; border-radius: 0; background: #F4F2EE">
+<div style="display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; border-radius: 0; background: #F3F5F7">
 <div style="flex: 1 1 auto; min-width: 0">
 <div style="font-size: 14px; font-weight: 700; font-family: 'IBM Plex Mono', ui-monospace, monospace">{{l.code}}</div>
-<div style="font-size: 12px; color: #4A4740">{{l.profile}} · {{l.expiry}}</div>
+<div style="font-size: 12px; color: #46505C">{{l.profile}} · {{l.expiry}}</div>
 </div>
-<sc-if value="{{l.canRemove}}" hint-placeholder-val="{{ true }}"><button onClick="{{l.remove}}" aria-label="{{l.removeLabel}}" style="flex: 0 0 44px; width: 44px; height: 44px; background: transparent; border: 0; color: #2E2C28; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button></sc-if>
-<sc-if value="{{l.locked}}" hint-placeholder-val="{{ false }}"><span style="flex: 0 0 44px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #5E5A52"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Verrouillée"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span></sc-if>
+<sc-if value="{{l.canRemove}}" hint-placeholder-val="{{ true }}"><button onClick="{{l.remove}}" aria-label="{{l.removeLabel}}" style="flex: 0 0 44px; width: 44px; height: 44px; background: transparent; border: 0; color: #2B3540; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button></sc-if>
+<sc-if value="{{l.locked}}" hint-placeholder-val="{{ false }}"><span style="flex: 0 0 44px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #56606B"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Verrouillée"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span></sc-if>
 </div>
 </sc-for>
-<h2 style="margin: 12px 0 4px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #121212">5 derniers traités</h2>
+<h2 style="margin: 12px 0 4px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #0E2A4F">5 derniers traités</h2>
 <sc-for list="{{last5}}" as="r" hint-placeholder-count="5">
-<button onClick="{{r.edit}}" style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; text-align: left; border-radius: 0; border: 2px solid {{r.line}}; background: {{r.bg}}; color: #121212; font-size: 15px">
-<span style="font-size: 13px; color: #4A4740; flex: 0 0 44px">{{r.time}}</span>
+<button onClick="{{r.edit}}" style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; text-align: left; border-radius: 0; border: 2px solid {{r.line}}; background: {{r.bg}}; color: #0E2A4F; font-size: 15px">
+<span style="font-size: 13px; color: #46505C; flex: 0 0 44px">{{r.time}}</span>
 <span style="font-weight: 600; flex: 1 1 auto">{{r.id}}</span>
 <span style="font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 0; background: {{r.tBg}}; color: {{r.tFg}}">{{r.tShort}}</span>
 <sc-if value="{{r.missing}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 600; color: #7A3300">Sans LV</span></sc-if>
 </button>
 </sc-for>
-<button onClick="{{toggleHist}}" style="margin-top: 4px; height: 48px; font-size: 15px; font-weight: 600; background: #FFFFFF; color: #121212; border: 2px solid #121212; border-radius: 0">{{histLabel}}</button>
+<button onClick="{{toggleHist}}" style="margin-top: 4px; height: 48px; font-size: 15px; font-weight: 600; background: #FFFFFF; color: #0E2A4F; border: 2px solid #0E2A4F; border-radius: 0">{{histLabel}}</button>
 </section>
 </div>
 
 <sc-if value="{{histOpen}}" hint-placeholder-val="{{ false }}">
-<section aria-label="Tout mon historique" style="background: #FFFFFF; border: 1.5px solid #121212; border-radius: 0; padding: 20px">
+<section aria-label="Tout mon historique" style="background: #FFFFFF; border: 1.5px solid #0E2A4F; border-radius: 0; padding: 20px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 12px">
 <h2 style="margin: 0; font-size: 18px; font-weight: 700">Tout ce que j'ai traité aujourd'hui</h2>
-<span style="font-size: 13px; color: #4A4740">{{histCount}} colis · en orange : lettre de voiture manquante</span>
+<span style="font-size: 13px; color: #46505C">{{histCount}} colis · en orange : lettre de voiture manquante</span>
 </div>
 <div style="overflow-x: auto">
 <div style="min-width: 860px; display: flex; flex-direction: column; gap: 6px">
-<div style="display: grid; grid-template-columns: 0.6fr 1.2fr 0.9fr 1.2fr 0.5fr 1.4fr 0.8fr 0.9fr; gap: 10px; padding: 0 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #4A4740; text-transform: uppercase; letter-spacing: .08em">
+<div style="display: grid; grid-template-columns: 0.6fr 1.2fr 0.9fr 1.2fr 0.5fr 1.4fr 0.8fr 0.9fr; gap: 10px; padding: 0 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #46505C; text-transform: uppercase; letter-spacing: .08em">
 <span>Heure</span><span>Code</span><span>Type</span><span>Lot / PN</span><span>Qté</span><span>Lettre de voiture</span><span>Statut</span><span></span>
 </div>
 <sc-for list="{{hist}}" as="h" hint-placeholder-count="6">
 <div style="display: grid; grid-template-columns: 0.6fr 1.2fr 0.9fr 1.2fr 0.5fr 1.4fr 0.8fr 0.9fr; gap: 10px; align-items: center; min-height: 52px; padding: 6px 12px; border-radius: 0; font-size: 15px; background: {{h.bg}}">
-<span style="color: #4A4740">{{h.time}}</span>
+<span style="color: #46505C">{{h.time}}</span>
 <span style="font-weight: 600">{{h.id}}</span>
 <span style="justify-self: start; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 0; background: {{h.tBg}}; color: {{h.tFg}}">{{h.tShort}}</span>
 <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px">{{h.lotpn}}</span>
 <span>{{h.qtyText}}</span>
 <span style="font-weight: 500; color: {{h.lvFg}}">{{h.lvText}}</span>
-<span style="font-size: 14px; color: #2E2C28">{{h.status}}</span>
-<button onClick="{{h.edit}}" style="height: 40px; padding: 0 12px; font-size: 14px; font-weight: 600; background: #FFFFFF; color: #121212; border: 2px solid #121212; border-radius: 0">Modifier</button>
+<span style="font-size: 14px; color: #2B3540">{{h.status}}</span>
+<button onClick="{{h.edit}}" style="height: 40px; padding: 0 12px; font-size: 14px; font-weight: 600; background: #FFFFFF; color: #0E2A4F; border: 2px solid #0E2A4F; border-radius: 0">Modifier</button>
 </div>
 </sc-for>
 </div>
@@ -271,9 +271,9 @@ input{font-family:inherit}
 
 <div style="position: fixed; right: 24px; bottom: 24px; z-index: 10; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; max-width: calc(100vw - 48px)">
 <sc-if value="{{chatOpen}}" hint-placeholder-val="{{ false }}">
-<section aria-label="Assistant" style="width: 380px; max-width: 100%; background: #FFFFFF; border: 1.5px solid #121212; border-radius: 0; box-shadow: 8px 8px 0 #121212; display: flex; flex-direction: column; overflow: hidden">
-<div style="padding: 10px 8px 10px 16px; background: #121212; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center">
-<div><strong style="font-size: 15px">Assistance</strong><div style="font-size: 12px; color: #121212">{{chatSub}}</div></div>
+<section aria-label="Assistant" style="width: 380px; max-width: 100%; background: #FFFFFF; border: 1.5px solid #0E2A4F; border-radius: 0; box-shadow: 8px 8px 0 #0E2A4F; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 10px 8px 10px 16px; background: #0E2A4F; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center">
+<div><strong style="font-size: 15px">Assistance</strong><div style="font-size: 12px; color: #0E2A4F">{{chatSub}}</div></div>
 <button onClick="{{toggleChat}}" aria-label="Fermer l'assistant" style="width: 44px; height: 44px; background: transparent; border: 0; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
 <div role="tablist" style="display: flex; gap: 6px; padding: 10px 14px 0">
@@ -291,15 +291,15 @@ input{font-family:inherit}
 <button onClick="{{g.go}}" style="min-height: 40px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 0; border-radius: 0; background: {{g.bg}}; color: {{g.fg}}">{{g.q}}</button>
 </sc-for>
 </div>
-<div style="padding: 10px 14px 14px; display: flex; gap: 8px; border-top: 1px solid #C9C5BC">
+<div style="padding: 10px 14px 14px; display: flex; gap: 8px; border-top: 1px solid #C3CAD3">
 <label for="chatq" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ton problème</label>
-<input id="chatq" value="{{chatInput}}" onChange="{{onChat}}" onKeyDown="{{onChatKey}}" placeholder="{{chatPlaceholder}}" style="flex: 1 1 auto; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 12px; font-size: 15px; border: 2px solid #121212; border-radius: 0">
-<button onClick="{{sendChat}}" style="height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; background: #121212; color: #FFFFFF; border: 0; border-radius: 0">Envoyer</button>
+<input id="chatq" value="{{chatInput}}" onChange="{{onChat}}" onKeyDown="{{onChatKey}}" placeholder="{{chatPlaceholder}}" style="flex: 1 1 auto; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 12px; font-size: 15px; border: 2px solid #0E2A4F; border-radius: 0">
+<button onClick="{{sendChat}}" style="height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; background: #0E2A4F; color: #FFFFFF; border: 0; border-radius: 0">Envoyer</button>
 </div>
 </section>
 </sc-if>
 <sc-if value="{{chatClosed}}" hint-placeholder-val="{{ true }}">
-<button onClick="{{toggleChat}}" style="height: 56px; padding: 0 22px; font-size: 16px; font-weight: 600; background: #121212; color: #FFFFFF; border: 0; border-radius: 0; box-shadow: 4px 4px 0 #FFCC00; display: flex; align-items: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>Assistance</button>
+<button onClick="{{toggleChat}}" style="height: 56px; padding: 0 22px; font-size: 16px; font-weight: 600; background: #0E2A4F; color: #FFFFFF; border: 0; border-radius: 0; box-shadow: 4px 4px 0 #9FB3C8; display: flex; align-items: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>Assistance</button>
 </sc-if>
 </div>
 
@@ -308,15 +308,15 @@ input{font-family:inherit}
 <div style="width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 20px">
 <div style="aspect-ratio: 16 / 9; width: 100%; border-radius: 0; background: #1A1F27; border: 1px solid #2C333D; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; position: relative; overflow: hidden">
 <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="animation: vpulse 2.4s ease-in-out infinite"><circle cx="12" cy="12" r="10"></circle><path d="M10 8l6 4-6 4V8z" fill="#FFFFFF"></path></svg>
-<span style="font-size: 16px; color: #121212">[VIDÉO À CHOISIR : consignes, formation, infos du site…]</span>
-<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #2C333D"><div style="height: 4px; background: #121212; animation: vprog 30s linear infinite"></div></div>
+<span style="font-size: 16px; color: #0E2A4F">[VIDÉO À CHOISIR : consignes, formation, infos du site…]</span>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #2C333D"><div style="height: 4px; background: #0E2A4F; animation: vprog 30s linear infinite"></div></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-end">
 <div>
 <div style="font-family: 'IBM Plex Sans Condensed', sans-serif; letter-spacing: -.01em; font-size: 26px; font-weight: 700">Poste en veille · XA[…]</div>
-<div style="font-size: 16px; color: #121212; margin-top: 6px">{{idleKeep}}</div>
+<div style="font-size: 16px; color: #0E2A4F; margin-top: 6px">{{idleKeep}}</div>
 </div>
-<span style="font-size: 16px; font-weight: 600; padding: 12px 18px; border-radius: 0; background: #FFFFFF; color: #121212">Touche l'écran pour reprendre</span>
+<span style="font-size: 16px; font-weight: 600; padding: 12px 18px; border-radius: 0; background: #FFFFFF; color: #0E2A4F">Touche l'écran pour reprendre</span>
 </div>
 </div>
 </button>
@@ -404,13 +404,13 @@ const IQAM = [
   { label: 'M · Marquage : étiquettes et marquages conformes' }
 ];
 const TYPES = {
-  OT: { label: 'Ordre de transfert (OT)', short: 'OT', bg: '#121212', fg: '#FFFFFF', action: 'Valider l’OT', needsLV: true,
+  OT: { label: 'Ordre de transfert (OT)', short: 'OT', bg: '#0E2A4F', fg: '#FFFFFF', action: 'Valider l’OT', needsLV: true,
     sap: 'OT puis VL32N', splitSap: 'VL31N',
     steps: [{ label: 'Sortir la gamme', tag: 'OT' }, { lv: true, label: 'Lettre de voiture (destination)', tag: 'VL32N' }] },
-  BR: { label: 'Bon de réception (BR)', short: 'BR', bg: '#FFCC00', fg: '#121212', action: 'Valider le BR', needsLV: true,
+  BR: { label: 'Bon de réception (BR)', short: 'BR', bg: '#D6E4F5', fg: '#0E2A4F', action: 'Valider le BR', needsLV: true,
     sap: 'BR puis VL32N', splitSap: 'MB11',
     steps: [{ label: 'Sortir la gamme', tag: 'BR' }, { lv: true, label: 'Lettre de voiture (destination)', tag: 'VL32N' }].concat(IQAM) },
-  DE: { label: 'Colis Allemagne', short: 'Colis DE', bg: '#C9C5BC', fg: '#121212', action: 'Valider le colis', needsLV: true,
+  DE: { label: 'Colis Allemagne', short: 'Colis DE', bg: '#C3CAD3', fg: '#0E2A4F', action: 'Valider le colis', needsLV: true,
     sap: 'Transaction livraison EWM (MB5T si problème)', splitSap: 'Transaction livraison EWM',
     steps: [{ label: 'Traiter la livraison', tag: 'Livraison EWM' }, { lv: true, label: 'Lettre de voiture (destination)', tag: 'Livraison EWM' }].concat(IQAM) }
 };
@@ -631,14 +631,14 @@ class Component extends DCLogic {
           choices: choices.map((l) => {
             const sel = l.code === rec.lv;
             return { code: l.code, selected: sel,
-              bg: sel ? '#0B6B34' : '#FFFFFF', fg: sel ? '#FFFFFF' : '#121212', line: sel ? '#0B6B34' : '#121212',
+              bg: sel ? '#0B6B34' : '#FFFFFF', fg: sel ? '#FFFFFF' : '#0E2A4F', line: sel ? '#0B6B34' : '#0E2A4F',
               pick: () => this.setState({ lvWarn: s.lvWarn === rec.id ? '' : s.lvWarn, records: { ...s.records, [rec.id]: { ...rec, lv: l.code } } }) };
           }),
           bg: wrong ? '#FBE3E1' : (has ? '#DDF0E2' : '#FFE8CC'), line: wrong ? '#C4161C' : (has ? '#0B6B34' : '#E06A00') };
       }
       const ok = !!rec.checks[k];
       return { isCheck: true, isLv: false, label: (k + 1) + '. ' + st.label, tag: st.tag || '', hasTag: !!st.tag, ok,
-        bg: ok ? '#FFF1A8' : '#FFFFFF', line: ok ? '#121212' : '#121212', box: ok ? '#121212' : '#FFFFFF',
+        bg: ok ? '#DCE8F6' : '#FFFFFF', line: ok ? '#0E2A4F' : '#0E2A4F', box: ok ? '#0E2A4F' : '#FFFFFF',
         toggle: () => this.upd(rec.id, { checks: rec.checks.map((v, j) => (j === k ? !v : v)) }) };
     }) : [];
     const postesMissing = !!rec && rec.type === 'OT' && !rec.postes;
@@ -664,10 +664,10 @@ class Component extends DCLogic {
         qtyText: r.qty === '' ? '—' : String(r.qty),
         lotpn: r.lotpn || '—',
         lvText: wrongLV(r) ? 'Mauvaise caisse' : (r.lv || 'Manquante'),
-        lvFg: wrongLV(r) ? '#C4161C' : (miss ? '#7A3300' : '#2E2C28'),
+        lvFg: wrongLV(r) ? '#C4161C' : (miss ? '#7A3300' : '#2B3540'),
         status: r.status === 'valide' ? 'Validé' : 'En cours',
-        bg: miss ? '#FFE8CC' : (r.id === s.current ? '#FFF1A8' : '#FFFFFF'),
-        line: miss ? '#E06A00' : (r.id === s.current ? '#121212' : '#E9E7E1'),
+        bg: miss ? '#FFE8CC' : (r.id === s.current ? '#DCE8F6' : '#FFFFFF'),
+        line: miss ? '#E06A00' : (r.id === s.current ? '#0E2A4F' : '#E6E9ED'),
         edit: () => this.setState({ lvWarn: this.leaveCheck(r.id) === r.id ? '' : this.leaveCheck(r.id), scanMsg: '', current: r.id, editing: r.status === 'valide', splitting: false, histOpen: false })
       };
     };
@@ -675,8 +675,8 @@ class Component extends DCLogic {
     if (s.flow) chips = [
       { q: 'C’est réglé', go: () => this.fixed(), bg: '#DDF0E2', fg: '#0B6B34' },
       { q: 'Toujours bloqué', go: () => this.stillStuck(), bg: '#FBE3E1', fg: '#C4161C' }];
-    else if (s.escalate) chips = [{ q: 'Prévenir mon chef', go: () => this.callChef(), bg: '#121212', fg: '#FFFFFF' }];
-    else chips = PROBLEMS.map(([q, key]) => ({ q, go: () => this.startFlow(key, q), bg: '#FFF1A8', fg: '#121212' }));
+    else if (s.escalate) chips = [{ q: 'Prévenir mon chef', go: () => this.callChef(), bg: '#0E2A4F', fg: '#FFFFFF' }];
+    else chips = PROBLEMS.map(([q, key]) => ({ q, go: () => this.startFlow(key, q), bg: '#DCE8F6', fg: '#0E2A4F' }));
     return {
       quota, done,
       remaining: Math.max(0, quota - done),
@@ -699,14 +699,14 @@ class Component extends DCLogic {
           { name: 'Opérateur E · matin', ok: 176, total: 5 },
           { name: 'Opérateur F · après-midi', ok: 143, total: 2 }
         ].sort((a, b) => b.ok - a.ok);
-        const medals = ['#121212', '#5E5A52', '#5E5A52'];
+        const medals = ['#0E2A4F', '#56606B', '#56606B'];
         return people.map((p, i) => ({
           pos: i + 1, name: p.name, ok: p.ok, total: p.total,
           weight: p.me ? '700' : '500',
-          medal: i < 3 ? medals[i] : '#8A857B',
-          bg: p.me ? '#FFF1A8' : '#FFFFFF', line: p.me ? '#121212' : '#E9E7E1',
+          medal: i < 3 ? medals[i] : '#8893A0',
+          bg: p.me ? '#DCE8F6' : '#FFFFFF', line: p.me ? '#0E2A4F' : '#E6E9ED',
           badge: i < 3 ? '+1 point Daher' : '—',
-          badgeBg: i < 3 ? '#FFCC00' : '#E9E7E1', badgeFg: i < 3 ? '#121212' : '#5E5A52'
+          badgeBg: i < 3 ? '#1F64B5' : '#E6E9ED', badgeFg: i < 3 ? '#FFFFFF' : '#56606B'
         }));
       })(),
       toggleRythme: () => this.setState({ rythmeOpen: !s.rythmeOpen }),
@@ -726,7 +726,7 @@ class Component extends DCLogic {
       lotpnValue: rec ? (rec.lotpn || '') : '',
       isOT: !!rec && rec.type === 'OT',
       typeSwitch: rec ? Object.keys(TYPES).map((k) => { const on = rec.type === k; return { label: TYPES[k].short, on,
-        bg: on ? '#121212' : '#FFFFFF', fg: on ? '#FFFFFF' : '#121212', line: on ? '#121212' : '#121212',
+        bg: on ? '#0E2A4F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0E2A4F', line: on ? '#0E2A4F' : '#0E2A4F',
         go: () => this.upd(rec.id, { type: k, checks: TYPES[k].steps.map(() => false) }) }; }) : [],
       otFields: rec && rec.type === 'OT' ? [
         ['divCed', 'Division cédante', 'ex. 0210', 'last'],
@@ -740,9 +740,9 @@ class Component extends DCLogic {
         const empty = !value;
         const badge = empty ? 'Obligatoire' : kind === 'scan' ? 'Scanné' : kind === 'manual' ? 'Saisi' : 'Comme le dernier';
         return { key, label, ph, value, badge,
-          line: empty ? '#E06A00' : '#121212',
-          bg: empty ? '#FFE8CC' : kind === 'last' ? '#E9E7E1' : '#DDF0E2',
-          fg: empty ? '#7A3300' : kind === 'last' ? '#2E2C28' : '#0B6B34',
+          line: empty ? '#E06A00' : '#0E2A4F',
+          bg: empty ? '#FFE8CC' : kind === 'last' ? '#E6E9ED' : '#DDF0E2',
+          fg: empty ? '#7A3300' : kind === 'last' ? '#2B3540' : '#0B6B34',
           onChange: (e) => {
             const v = e.target.value.toUpperCase();
             this.setState({ records: { ...this.state.records, [rec.id]: { ...this.state.records[rec.id], [key]: v } },
@@ -751,8 +751,8 @@ class Component extends DCLogic {
       }) : [],
       onLotpn: (e) => rec && this.upd(rec.id, { lotpn: e.target.value.toUpperCase() }),
       urgText: !rec ? '' : prioOf(rec) === 'OIB1' ? 'Pièce attendue · OIB1' : prioOf(rec) === 'ITAR' ? 'ITAR' : 'Pas pressé · OIB3',
-      urgBg: rec && prioOf(rec) !== 'OIB3' ? '#FBE3E1' : '#E9E7E1',
-      urgFg: rec && prioOf(rec) !== 'OIB3' ? '#C4161C' : '#2E2C28',
+      urgBg: rec && prioOf(rec) !== 'OIB3' ? '#FBE3E1' : '#E6E9ED',
+      urgFg: rec && prioOf(rec) !== 'OIB3' ? '#C4161C' : '#2B3540',
       endShift: () => this.setState({
         lvs: s.lvs.filter((l) => l.permanent), current: null, editing: false, splitting: false, lvWarn: '',
         lvMsgOk: true, lvMsg: 'Lettres de voiture du shift effacées.',
@@ -783,7 +783,7 @@ class Component extends DCLogic {
       splitting: s.splitting,
       small: qty > 0 && qty <= 5,
       lots: s.lots, splitInvalid,
-      maxChips: [2, 4, 10].map((n) => { const on = String(s.lots) === String(n); return { n, go: () => this.setState({ lots: n }), bg: on ? '#121212' : '#FFFFFF', fg: on ? '#FFFFFF' : '#121212', line: on ? '#121212' : '#121212' }; }),
+      maxChips: [2, 4, 10].map((n) => { const on = String(s.lots) === String(n); return { n, go: () => this.setState({ lots: n }), bg: on ? '#0E2A4F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0E2A4F', line: on ? '#0E2A4F' : '#0E2A4F' }; }),
       splitRecap: !(qty >= 2) ? 'Indique d’abord la quantité du colis.' : (splitInvalid
         ? (s.lots === '' ? 'Indique le maximum par sachet : ça dépend de la destination.' : 'Le maximum par sachet doit être plus petit que la quantité (' + qty + ').')
         : qty + ' pièces, ' + maxPer + ' max par sachet → ' + lots + ' sachets : ' + full + ' de ' + maxPer + (rest ? ' + 1 de ' + rest : '') + '. Soit ' + lots + ' gammes à sortir, l’écran fait les ' + lots + ' divisions dans SAP.'),
@@ -828,7 +828,7 @@ class Component extends DCLogic {
       chatPlaceholder: s.tab === 'chef' ? 'Message à ton chef…' : 'Explique ce qui bloque…',
       tabs: [['bot', 'Assistant'], ['chef', 'Mon chef']].map(([k, label]) => ({
         label, on: s.tab === k,
-        bg: s.tab === k ? '#121212' : '#FFFFFF', fg: s.tab === k ? '#FFFFFF' : '#121212', line: s.tab === k ? '#121212' : '#121212',
+        bg: s.tab === k ? '#0E2A4F' : '#FFFFFF', fg: s.tab === k ? '#FFFFFF' : '#0E2A4F', line: s.tab === k ? '#0E2A4F' : '#0E2A4F',
         go: () => this.setState({ tab: k })
       })),
       touch: () => { this.lastAct = Date.now(); },
@@ -839,10 +839,10 @@ class Component extends DCLogic {
       msgs: (s.tab === 'chef' ? s.chefMsgs : s.msgs).map((m) => ({
         text: m.text,
         align: m.from === 'me' ? 'flex-end' : 'flex-start',
-        bg: m.from === 'me' ? '#121212' : '#E9E7E1',
-        fg: m.from === 'me' ? '#FFFFFF' : '#121212'
+        bg: m.from === 'me' ? '#0E2A4F' : '#E6E9ED',
+        fg: m.from === 'me' ? '#FFFFFF' : '#0E2A4F'
       })),
-      chips: s.tab === 'chef' ? ['Tu peux venir ?', 'C’est urgent', 'C’est réglé, merci'].map((q) => ({ q, go: () => this.sendChef(q), bg: '#FFF1A8', fg: '#121212' })) : chips,
+      chips: s.tab === 'chef' ? ['Tu peux venir ?', 'C’est urgent', 'C’est réglé, merci'].map((q) => ({ q, go: () => this.sendChef(q), bg: '#DCE8F6', fg: '#0E2A4F' })) : chips,
       onScan: (e) => this.setState({ scan: e.target.value }),
       onKey: (e) => { if (e.key === 'Enter') this.doScan(e.target.value); },
       submitScan: () => this.doScan(s.scan)

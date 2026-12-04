@@ -22,6 +22,57 @@ input:focus{outline:2px solid #1F64B5;outline-offset:1px}
 @keyframes vprog{from{width:0}to{width:100%}}
 @keyframes vpulse{0%,100%{opacity:.55}50%{opacity:1}}
 @keyframes splashbar{from{width:100%}to{width:0}}
+.m-short{display:none}
+@media (max-width: 760px){
+  .m-hide{display:none !important}
+  .m-long{display:none !important}
+  .m-short{display:inline !important}
+  .m-header{height:auto !important;padding:10px 14px !important;flex-wrap:wrap !important;gap:8px !important}
+  .m-brand{gap:10px !important}
+  .m-actions{width:100%;gap:6px !important;flex-wrap:wrap}
+  .m-brand{width:100%;justify-content:space-between}
+  .m-xa{margin-left:auto}
+  .m-actions > button{height:40px !important;padding:0 10px !important;font-size:14px !important;flex:1 1 auto;justify-content:center;white-space:nowrap}
+  .m-user{display:none !important}
+  .m-scanzone{padding:12px 14px !important;gap:8px !important}
+  .m-scanbox{height:60px !important;padding:0 12px !important;gap:10px !important}
+  .m-scanicon{width:24px;height:24px}
+  .m-scaninput{font-size:17px !important}
+  .m-ok{flex:0 0 64px !important;height:60px !important;font-size:17px !important}
+  .m-main{padding:16px 14px !important;gap:16px !important}
+  .m-colisid{font-size:34px !important}
+  .m-facts{display:grid !important;grid-template-columns:1fr 1fr;gap:12px 16px;padding:12px 0 !important}
+  .m-fact{padding:0 !important;border-left:0 !important;min-width:0}
+  .m-fact:nth-child(2){grid-column:1 / -1;grid-row:2}
+  .m-qty{font-size:34px !important;height:48px !important;width:90px !important}
+  .m-lot{font-size:19px !important;height:44px !important}
+  .m-otgrid{grid-template-columns:minmax(0,1fr) !important;gap:12px !important}
+  .m-otgrid > div{min-width:0}
+  html,body{overflow-x:hidden;max-width:100vw}
+  .m-stepshead{flex-wrap:wrap;gap:4px}
+  .m-step{flex-wrap:wrap !important;gap:4px 12px !important}
+  .m-meta{flex:1 1 100% !important;padding-left:36px;font-size:13px !important}
+  .m-indent{padding-left:0 !important}
+  .m-iqam{grid-template-columns:1fr 1fr !important}
+  .m-actrow{flex-direction:column;height:auto !important;gap:8px !important}
+  .m-valid{flex:0 0 64px !important;width:100%;font-size:20px !important;padding:0 18px !important;justify-content:center !important}
+  .m-split{flex:0 0 52px !important;width:100%}
+  .m-overlay{top:0 !important;bottom:68px !important}
+  .m-sheet{top:auto !important;left:0 !important;right:0 !important;bottom:68px !important;width:auto !important;max-width:none !important;max-height:78vh;overflow-y:auto;padding:20px 16px !important;border-left:0 !important;border-top:1px solid #DDE2E8 !important}
+  .m-sheet-tall{height:78vh}
+  .m-hist{top:8px !important;left:8px !important;right:8px !important;bottom:76px !important;padding:16px !important}
+  .m-chat{right:8px !important;left:8px !important;bottom:76px !important;width:auto !important;max-width:none !important}
+  .m-footer{height:68px !important;padding:0 8px !important;gap:6px !important}
+  .m-footleft{flex:2 1 0;gap:6px !important;min-width:0}
+  .m-footbtn{height:52px !important;padding:0 8px !important;gap:6px !important;font-size:14px !important;justify-content:center;flex:1 1 0;min-width:0}
+  .m-footer > .m-footbtn{flex:1 1 0}
+  .m-footbtn svg{flex:0 0 18px;width:18px;height:18px}
+  .m-actions > button:last-child{flex:0 0 auto}
+  .m-splash{padding:24px 20px 28px !important}
+  .m-bignum{font-size:96px !important}
+  .m-h2{font-size:22px !important}
+  .m-p{font-size:17px !important}
+}
 </style>
 <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
@@ -31,20 +82,21 @@ input:focus{outline:2px solid #1F64B5;outline-offset:1px}
 <template id="tpl">
 <div onPointerDown="{{touch}}" onKeyDown="{{keyTouch}}" style="min-height: 100vh; background: #FFFFFF; color: #0E2A4F; font-family: 'Instrument Sans', system-ui, sans-serif; box-sizing: border-box; padding-bottom: 96px">
 
-<header style="position: sticky; top: 0; z-index: 40; height: 72px; box-sizing: border-box; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #FFFFFF; border-bottom: 1px solid #DDE2E8">
-<div style="display: flex; align-items: center; gap: 20px; min-width: 0">
+<header class="m-header" style="position: sticky; top: 0; z-index: 40; height: 72px; box-sizing: border-box; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #FFFFFF; border-bottom: 1px solid #DDE2E8">
+<div class="m-brand" style="display: flex; align-items: center; gap: 20px; min-width: 0">
 <div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 12px; height: 12px; background: #0E2A4F"></span><h1 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.01em">Poste Colis</h1></div>
-<span aria-hidden="true" style="width: 1px; height: 24px; background: #DDE2E8"></span>
-<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #5B6775"><span aria-hidden="true" style="width: 6px; height: 6px; background: #127A43"></span>Connecté à SAP · tout part dans SAP à la validation</span>
+<span class="m-short m-xa mono" style="font-size: 13px; color: #5B6775">XA[…] · matin</span>
+<span class="m-hide" aria-hidden="true" style="width: 1px; height: 24px; background: #DDE2E8"></span>
+<span class="m-hide" style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #5B6775"><span aria-hidden="true" style="width: 6px; height: 6px; background: #127A43"></span>Connecté à SAP · tout part dans SAP à la validation</span>
 </div>
-<div style="display: flex; align-items: center; gap: 8px">
+<div class="m-actions" style="display: flex; align-items: center; gap: 8px">
 <sc-if value="{{missingCount}}">
-<button onClick="{{openMissing}}" style="height: 48px; padding: 0 14px; display: flex; align-items: center; gap: 10px; background: #FFF3E8; color: #A34400; border: 0; border-radius: 4px; font-size: 15px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B54C00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>{{missingLabel}}</button>
+<button onClick="{{openMissing}}" style="height: 48px; padding: 0 14px; display: flex; align-items: center; gap: 10px; background: #FFF3E8; color: #A34400; border: 0; border-radius: 4px; font-size: 15px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B54C00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg><span class="m-long">{{missingLabel}}</span><span class="m-short">{{missingShort}}</span></button>
 </sc-if>
 <button onClick="{{toggleQuality}}" aria-pressed="{{qualityOpen}}" style="height: 48px; padding: 0 14px; display: flex; align-items: center; gap: 10px; background: {{qualityBg}}; color: #0E2A4F; border: 1.5px solid {{qualityLine}}; border-radius: 4px; font-size: 15px; font-weight: 500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m9 12 2 2 4-4"></path></svg>Ma qualité</button>
 <button onClick="{{toggleRythme}}" aria-pressed="{{rythmeOpen}}" style="height: 48px; padding: 0 14px; display: flex; align-items: center; gap: 10px; background: {{rythmeBg}}; color: #0E2A4F; border: 1.5px solid {{rythmeLine}}; border-radius: 4px; font-size: 15px; font-weight: 500">Mon rythme</button>
-<span aria-hidden="true" style="width: 1px; height: 24px; background: #DDE2E8; margin: 0 4px"></span>
-<div style="display: flex; flex-direction: column; align-items: flex-end; padding: 0 10px 0 4px">
+<span class="m-hide" aria-hidden="true" style="width: 1px; height: 24px; background: #DDE2E8; margin: 0 4px"></span>
+<div class="m-user" style="display: flex; flex-direction: column; align-items: flex-end; padding: 0 10px 0 4px">
 <span class="mono" style="font-size: 14px; font-weight: 600">XA[…]</span>
 <span style="font-size: 13px; color: #5B6775">Shift matin</span>
 </div>
@@ -52,15 +104,15 @@ input:focus{outline:2px solid #1F64B5;outline-offset:1px}
 </div>
 </header>
 
-<section style="background: #F4F6F8; border-bottom: 1px solid #DDE2E8; padding: 20px 40px 16px; display: flex; flex-direction: column; gap: 10px">
+<section class="m-scanzone" style="background: #F4F6F8; border-bottom: 1px solid #DDE2E8; padding: 20px 40px 16px; display: flex; flex-direction: column; gap: 10px">
 <label for="scan" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Scanne un OT, un BR ou un colis allemand</label>
 <div style="display: flex; gap: 12px">
-<div class="scanbox" style="flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 20px; height: 88px; box-sizing: border-box; padding: 0 28px; background: #FFFFFF; border: 2px solid #0E2A4F; border-radius: 4px">
-<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0E2A4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M8 7v10"></path><path d="M12 7v10"></path><path d="M17 7v10"></path></svg>
-<input id="scan" autoFocus="{{ true }}" value="{{scan}}" onChange="{{onScan}}" onKeyDown="{{onKey}}" placeholder="Scanne un OT, un BR ou un colis allemand" autocomplete="off" style="flex: 1 1 auto; min-width: 0; height: 100%; border: 0; background: transparent; font-size: 30px; font-weight: 500; color: #0E2A4F; letter-spacing: -.01em">
-<span style="flex: 0 0 auto; font-size: 14px; color: #5B6775">la scannette remplit le champ</span>
+<div class="scanbox m-scanbox" style="flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 20px; height: 88px; box-sizing: border-box; padding: 0 28px; background: #FFFFFF; border: 2px solid #0E2A4F; border-radius: 4px">
+<svg class="m-scanicon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0E2A4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M8 7v10"></path><path d="M12 7v10"></path><path d="M17 7v10"></path></svg>
+<input class="m-scaninput" id="scan" autoFocus="{{ true }}" value="{{scan}}" onChange="{{onScan}}" onKeyDown="{{onKey}}" placeholder="{{scanPh}}" autocomplete="off" style="flex: 1 1 auto; min-width: 0; height: 100%; border: 0; background: transparent; font-size: 30px; font-weight: 500; color: #0E2A4F; letter-spacing: -.01em">
+<span class="m-hide" style="flex: 0 0 auto; font-size: 14px; color: #5B6775">la scannette remplit le champ</span>
 </div>
-<button onClick="{{submitScan}}" style="flex: 0 0 120px; height: 88px; background: #0E2A4F; color: #FFFFFF; border: 0; border-radius: 4px; font-size: 20px; font-weight: 600">OK</button>
+<button class="m-ok" onClick="{{submitScan}}" style="flex: 0 0 120px; height: 88px; background: #0E2A4F; color: #FFFFFF; border: 0; border-radius: 4px; font-size: 20px; font-weight: 600">OK</button>
 </div>
 <sc-if value="{{scanMsg}}">
 <div role="status" style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: {{scanMsgFg}}">
@@ -82,7 +134,7 @@ input:focus{outline:2px solid #1F64B5;outline-offset:1px}
 </div>
 </section>
 
-<main style="padding: 20px 40px; display: flex; flex-direction: column; gap: 20px">
+<main class="m-main" style="padding: 20px 40px; display: flex; flex-direction: column; gap: 20px">
 <sc-if value="{{noCurrent}}">
 <div style="padding: 72px 0; display: flex; flex-direction: column; gap: 8px">
 <div style="font-size: 30px; font-weight: 600; letter-spacing: -.01em">Rien en cours.</div>
@@ -94,11 +146,11 @@ input:focus{outline:2px solid #1F64B5;outline-offset:1px}
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 16px; font-weight: 500; color: #1F64B5">{{selT.name}}</span>
-<div style="font-size: 52px; font-weight: 600; letter-spacing: -.025em; line-height: 1.05">{{rec.id}}</div>
+<div class="m-colisid" style="font-size: 52px; font-weight: 600; letter-spacing: -.025em; line-height: 1.05">{{rec.id}}</div>
 <sc-if value="{{editing}}"><span style="font-size: 14px; color: #5B6775">Modification d'un colis déjà validé</span></sc-if>
 </div>
 <div style="display: flex; align-items: center; gap: 10px">
-<span style="font-size: 13px; color: #5B6775">Mode test · type</span>
+<span class="m-hide" style="font-size: 13px; color: #5B6775">Mode test · type</span>
 <div role="group" aria-label="Type de colis" style="display: flex; gap: 2px; padding: 3px; border: 1px solid #DDE2E8; border-radius: 4px">
 <sc-for list="{{typeSwitch}}" as="ts">
 <button onClick="{{ts.go}}" aria-pressed="{{ts.on}}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 3px; font-size: 15px; font-weight: {{ts.weight}}; background: {{ts.bg}}; color: {{ts.fg}}">{{ts.label}}</button>
@@ -107,19 +159,19 @@ input:focus{outline:2px solid #1F64B5;outline-offset:1px}
 </div>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; padding: 12px 0; border-top: 1px solid #DDE2E8; border-bottom: 1px solid #DDE2E8">
-<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; padding-right: 24px">
+<div class="m-facts" style="display: flex; flex-wrap: wrap; padding: 12px 0; border-top: 1px solid #DDE2E8; border-bottom: 1px solid #DDE2E8">
+<div class="m-fact" style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; padding-right: 24px">
 <label for="qty" style="font-size: 14px; color: #5B6775">Quantité</label>
 <div style="display: flex; align-items: flex-end; gap: 8px">
-<input id="qty" type="number" min="1" value="{{qtyValue}}" onChange="{{onQty}}" placeholder="—" style="width: 120px; height: 56px; box-sizing: border-box; padding: 0; font-size: 44px; font-weight: 600; color: #0E2A4F; background: transparent; border: 0; border-bottom: 2px solid #0E2A4F">
+<input class="m-qty" id="qty" type="number" min="1" value="{{qtyValue}}" onChange="{{onQty}}" placeholder="—" style="width: 120px; height: 56px; box-sizing: border-box; padding: 0; font-size: 44px; font-weight: 600; color: #0E2A4F; background: transparent; border: 0; border-bottom: 2px solid #0E2A4F">
 <span style="font-size: 16px; color: #5B6775; padding-bottom: 8px">pièces</span>
 </div>
 </div>
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; padding: 0 24px; border-left: 1px solid #DDE2E8">
+<div class="m-fact" style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; padding: 0 24px; border-left: 1px solid #DDE2E8">
 <label for="lotpn" style="font-size: 14px; color: #5B6775">N° de lot ou PN</label>
-<input id="lotpn" class="mono" value="{{lotpnValue}}" onChange="{{onLotpn}}" placeholder="Scanne ou tape le n°" style="width: 100%; height: 56px; box-sizing: border-box; padding: 0; font-size: 24px; font-weight: 500; color: #0E2A4F; background: transparent; border: 0; border-bottom: 2px solid #0E2A4F">
+<input id="lotpn" class="mono m-lot" value="{{lotpnValue}}" onChange="{{onLotpn}}" placeholder="Scanne ou tape le n°" style="width: 100%; height: 56px; box-sizing: border-box; padding: 0; font-size: 24px; font-weight: 500; color: #0E2A4F; background: transparent; border: 0; border-bottom: 2px solid #0E2A4F">
 </div>
-<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; padding: 0 24px; border-left: 1px solid #DDE2E8">
+<div class="m-fact" style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; padding: 0 24px; border-left: 1px solid #DDE2E8">
 <span style="font-size: 14px; color: #5B6775">Priorité</span>
 <div style="display: flex; align-items: center; gap: 10px; height: 56px">
 <span style="font-size: 28px; font-weight: 600">{{prioCode}}</span>
@@ -134,7 +186,7 @@ input:focus{outline:2px solid #1F64B5;outline-offset:1px}
 <h2 style="margin: 0; font-size: 18px; font-weight: 600">Rempli pour toi dans SAP · transfert de stock inter-divisions</h2>
 <span class="mono" style="font-size: 13px; color: #5B6775">écran SPC</span>
 </div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 24px">
+<div class="m-otgrid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 24px">
 <sc-for list="{{otFields}}" as="f">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px">
@@ -151,30 +203,30 @@ input:focus{outline:2px solid #1F64B5;outline-offset:1px}
 
 <sc-if value="{{showSteps}}">
 <div style="display: flex; flex-direction: column">
-<div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px">
+<div class="m-stepshead" style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px">
 <h2 style="margin: 0; font-size: 18px; font-weight: 600">Étapes</h2>
 <span style="font-size: 14px; color: #5B6775">Dans SAP : <span class="mono" style="font-size: 13px; font-weight: 500">{{selT.sap}}</span></span>
 </div>
 <sc-for list="{{steps}}" as="st">
 <sc-if value="{{st.isCheck}}">
-<button onClick="{{st.toggle}}" aria-pressed="{{st.ok}}" style="width: 100%; display: flex; align-items: center; gap: 16px; min-height: 52px; padding: 10px 0; background: transparent; border: 0; border-bottom: 1px solid #DDE2E8; text-align: left; color: #0E2A4F">
+<button class="m-step" onClick="{{st.toggle}}" aria-pressed="{{st.ok}}" style="width: 100%; display: flex; align-items: center; gap: 16px; min-height: 52px; padding: 10px 0; background: transparent; border: 0; border-bottom: 1px solid #DDE2E8; text-align: left; color: #0E2A4F">
 <span style="flex: 0 0 24px; height: 24px; box-sizing: border-box; border-radius: 3px; display: flex; align-items: center; justify-content: center; background: {{st.box}}; border: 2px solid #0E2A4F">
 <sc-if value="{{st.ok}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
 </span>
 <span style="flex: 1 1 auto; font-size: 17px; font-weight: 500">{{st.label}}</span>
-<span style="font-size: 14px; color: #5B6775">{{st.meta}}</span>
+<span class="m-meta" style="font-size: 14px; color: #5B6775">{{st.meta}}</span>
 </button>
 </sc-if>
 <sc-if value="{{st.isLv}}">
 <div style="display: flex; flex-direction: column; gap: 10px; padding: 10px 0; border-bottom: 1px solid #DDE2E8">
-<div style="display: flex; align-items: center; gap: 16px; min-height: 28px">
+<div class="m-step" style="display: flex; align-items: center; gap: 16px; min-height: 28px">
 <span style="flex: 0 0 24px; height: 24px; box-sizing: border-box; border-radius: 3px; display: flex; align-items: center; justify-content: center; background: {{st.box}}; border: 2px solid {{st.boxLine}}">
 <sc-if value="{{st.ok}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
 </span>
 <span style="flex: 1 1 auto; font-size: 17px; font-weight: 500">{{st.label}}</span>
-<span style="font-size: 14px; color: #5B6775">{{st.meta}}</span>
+<span class="m-meta" style="font-size: 14px; color: #5B6775">{{st.meta}}</span>
 </div>
-<div style="padding-left: 40px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<div class="m-indent" style="padding-left: 40px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
 <sc-if value="{{st.hasChoices}}">
 <sc-for list="{{st.choices}}" as="ch">
 <button onClick="{{ch.pick}}" aria-pressed="{{ch.selected}}" class="mono" style="height: 50px; padding: 0 16px; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 500; color: #0E2A4F; background: {{ch.bg}}; border: {{ch.line}}; border-radius: 4px">
@@ -198,14 +250,14 @@ input:focus{outline:2px solid #1F64B5;outline-offset:1px}
 </sc-for>
 <sc-if value="{{hasIqam}}">
 <div style="display: flex; flex-direction: column; gap: 10px; padding: 10px 0; border-bottom: 1px solid #DDE2E8">
-<div style="display: flex; align-items: center; gap: 16px; min-height: 28px">
+<div class="m-step" style="display: flex; align-items: center; gap: 16px; min-height: 28px">
 <span style="flex: 0 0 24px; height: 24px; box-sizing: border-box; border-radius: 3px; display: flex; align-items: center; justify-content: center; background: {{iqamBox}}; border: 2px solid #0E2A4F">
 <sc-if value="{{iqamAll}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
 </span>
 <span style="flex: 1 1 auto; font-size: 17px; font-weight: 500">{{iqamLabel}}</span>
 <span style="font-size: 14px; color: #5B6775">{{iqamCount}}</span>
 </div>
-<div style="padding-left: 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<div class="m-indent m-iqam" style="padding-left: 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
 <sc-for list="{{iqam}}" as="q">
 <button onClick="{{q.toggle}}" aria-pressed="{{q.ok}}" title="{{q.full}}" style="height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 14px; text-align: left; color: #0E2A4F; background: {{q.bg}}; border: 1px solid {{q.line}}; border-radius: 4px">
 <span style="flex: 0 0 18px; height: 18px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1.5px solid {{q.boxLine}}; border-radius: 2px">
@@ -220,12 +272,12 @@ input:focus{outline:2px solid #1F64B5;outline-offset:1px}
 </sc-if>
 </div>
 
-<div style="display: flex; gap: 12px; height: 76px">
-<button onClick="{{process}}" disabled="{{notReady}}" style="flex: 1 1 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; opacity: 1; background: {{validBg}}; color: {{validFg}}; border: 0; border-radius: 4px; font-size: 24px; font-weight: 600; letter-spacing: -.005em; text-align: left">
+<div class="m-actrow" style="display: flex; gap: 12px; height: 76px">
+<button class="m-valid" onClick="{{process}}" disabled="{{notReady}}" style="flex: 1 1 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; opacity: 1; background: {{validBg}}; color: {{validFg}}; border: 0; border-radius: 4px; font-size: 24px; font-weight: 600; letter-spacing: -.005em; text-align: left">
 <span>{{actionLabel}}</span>
-<sc-if value="{{ready}}"><span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 400; color: #D2E0F2">Envoyer à SAP<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></sc-if>
+<sc-if value="{{ready}}"><span class="m-hide" style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 400; color: #D2E0F2">Envoyer à SAP<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></sc-if>
 </button>
-<button onClick="{{openSplit}}" style="flex: 0 0 170px; background: #FFFFFF; color: #0E2A4F; border: 1px solid #C9D0D8; border-radius: 4px; font-size: 17px; font-weight: 500">Diviser…</button>
+<button class="m-split" onClick="{{openSplit}}" style="flex: 0 0 170px; background: #FFFFFF; color: #0E2A4F; border: 1px solid #C9D0D8; border-radius: 4px; font-size: 17px; font-weight: 500">Diviser…</button>
 </div>
 </sc-if>
 
@@ -246,11 +298,11 @@ input:focus{outline:2px solid #1F64B5;outline-offset:1px}
 </main>
 
 <sc-if value="{{panelOpen}}">
-<div onClick="{{closePanel}}" aria-hidden="true" style="position: fixed; top: 72px; left: 0; right: 0; bottom: 80px; z-index: 30; background: rgba(14, 42, 79, .4)"></div>
+<div class="m-overlay" onClick="{{closePanel}}" aria-hidden="true" style="position: fixed; top: 72px; left: 0; right: 0; bottom: 80px; z-index: 30; background: rgba(14, 42, 79, .4)"></div>
 </sc-if>
 
 <sc-if value="{{qualityOpen}}">
-<section aria-label="Ma qualité du jour" style="position: fixed; top: 80px; right: 40px; z-index: 35; width: 480px; max-width: calc(100vw - 80px); box-sizing: border-box; padding: 28px; background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 4px; display: flex; flex-direction: column; gap: 12px">
+<section class="m-sheet" aria-label="Ma qualité du jour" style="position: fixed; top: 80px; right: 40px; z-index: 35; width: 480px; max-width: calc(100vw - 80px); box-sizing: border-box; padding: 28px; background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 4px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; justify-content: space-between; align-items: center">
 <h2 style="margin: 0; font-size: 22px; font-weight: 600">Ma qualité du jour</h2>
 <button onClick="{{closePanel}}" aria-label="Fermer" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; color: #0E2A4F; border: 1px solid #DDE2E8; border-radius: 4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
@@ -272,7 +324,7 @@ input:focus{outline:2px solid #1F64B5;outline-offset:1px}
 </sc-if>
 
 <sc-if value="{{rythmeOpen}}">
-<section aria-label="Mon rythme" style="position: fixed; top: 80px; right: 40px; z-index: 35; width: 520px; max-width: calc(100vw - 80px); box-sizing: border-box; padding: 28px; background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 4px; display: flex; flex-direction: column; gap: 16px">
+<section class="m-sheet" aria-label="Mon rythme" style="position: fixed; top: 80px; right: 40px; z-index: 35; width: 520px; max-width: calc(100vw - 80px); box-sizing: border-box; padding: 28px; background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 4px; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; justify-content: space-between; align-items: center">
 <h2 style="margin: 0; font-size: 22px; font-weight: 600">Mon rythme</h2>
 <button onClick="{{closePanel}}" aria-label="Fermer" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; color: #0E2A4F; border: 1px solid #DDE2E8; border-radius: 4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
@@ -289,7 +341,7 @@ input:focus{outline:2px solid #1F64B5;outline-offset:1px}
 </sc-if>
 
 <sc-if value="{{lvOpen}}">
-<section aria-label="Mes lettres de voiture" style="position: fixed; top: 72px; right: 0; bottom: 80px; z-index: 35; width: 460px; max-width: 100vw; box-sizing: border-box; padding: 28px; overflow-y: auto; background: #FFFFFF; border-left: 1px solid #DDE2E8; display: flex; flex-direction: column; gap: 14px">
+<section class="m-sheet m-sheet-tall" aria-label="Mes lettres de voiture" style="position: fixed; top: 72px; right: 0; bottom: 80px; z-index: 35; width: 460px; max-width: 100vw; box-sizing: border-box; padding: 28px; overflow-y: auto; background: #FFFFFF; border-left: 1px solid #DDE2E8; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; justify-content: space-between; align-items: center">
 <h2 style="margin: 0; font-size: 22px; font-weight: 600">Mes lettres de voiture</h2>
 <button onClick="{{closePanel}}" aria-label="Fermer" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; color: #0E2A4F; border: 1px solid #DDE2E8; border-radius: 4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
@@ -317,7 +369,7 @@ input:focus{outline:2px solid #1F64B5;outline-offset:1px}
 </sc-if>
 
 <sc-if value="{{histOpen}}">
-<section aria-label="Tout mon historique" style="position: fixed; top: 96px; left: 40px; right: 40px; bottom: 104px; z-index: 35; box-sizing: border-box; padding: 28px; overflow: auto; background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 4px; display: flex; flex-direction: column; gap: 16px">
+<section class="m-hist" aria-label="Tout mon historique" style="position: fixed; top: 96px; left: 40px; right: 40px; bottom: 104px; z-index: 35; box-sizing: border-box; padding: 28px; overflow: auto; background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 4px; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
 <div>
 <h2 style="margin: 0; font-size: 22px; font-weight: 600">Tout ce que j'ai traité aujourd'hui</h2>
@@ -345,16 +397,16 @@ input:focus{outline:2px solid #1F64B5;outline-offset:1px}
 </section>
 </sc-if>
 
-<footer style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: 80px; box-sizing: border-box; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #F4F6F8; border-top: 1px solid #DDE2E8">
-<div style="display: flex; align-items: center; gap: 12px">
-<button onClick="{{toggleLv}}" aria-pressed="{{lvOpen}}" style="height: 56px; padding: 0 20px; display: flex; align-items: center; gap: 12px; background: {{lvBtnBg}}; color: #0E2A4F; border: 1.5px solid #0E2A4F; border-radius: 4px; font-size: 16px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path></svg>Mes lettres de voiture<span class="mono" style="padding: 3px 8px; background: #EEF3FA; border-radius: 3px; font-size: 14px">{{lvCount}}</span></button>
-<button onClick="{{toggleHist}}" aria-pressed="{{histOpen}}" style="height: 56px; padding: 0 20px; display: flex; align-items: center; gap: 12px; background: {{histBtnBg}}; color: #0E2A4F; border: 1px solid #C9D0D8; border-radius: 4px; font-size: 16px; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>Tout mon historique</button>
+<footer class="m-footer" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: 80px; box-sizing: border-box; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #F4F6F8; border-top: 1px solid #DDE2E8">
+<div class="m-footleft" style="display: flex; align-items: center; gap: 12px">
+<button class="m-footbtn" onClick="{{toggleLv}}" aria-pressed="{{lvOpen}}" style="height: 56px; padding: 0 20px; display: flex; align-items: center; gap: 12px; background: {{lvBtnBg}}; color: #0E2A4F; border: 1.5px solid #0E2A4F; border-radius: 4px; font-size: 16px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path></svg><span class="m-long">Mes lettres de voiture</span><span class="m-short">Caisses</span><span class="mono" style="padding: 3px 8px; background: #EEF3FA; border-radius: 3px; font-size: 14px">{{lvCount}}</span></button>
+<button class="m-footbtn" onClick="{{toggleHist}}" aria-pressed="{{histOpen}}" style="height: 56px; padding: 0 20px; display: flex; align-items: center; gap: 12px; background: {{histBtnBg}}; color: #0E2A4F; border: 1px solid #C9D0D8; border-radius: 4px; font-size: 16px; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg><span class="m-long">Tout mon historique</span><span class="m-short">Historique</span></button>
 </div>
-<button onClick="{{toggleChat}}" aria-pressed="{{chatOpen}}" style="height: 56px; padding: 0 24px; display: flex; align-items: center; gap: 10px; background: #0E2A4F; color: #FFFFFF; border: 0; border-radius: 4px; font-size: 16px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>Assistance</button>
+<button class="m-footbtn" onClick="{{toggleChat}}" aria-pressed="{{chatOpen}}" style="height: 56px; padding: 0 24px; display: flex; align-items: center; gap: 10px; background: #0E2A4F; color: #FFFFFF; border: 0; border-radius: 4px; font-size: 16px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg><span class="m-long">Assistance</span><span class="m-short">Aide</span></button>
 </footer>
 
 <sc-if value="{{chatOpen}}">
-<section aria-label="Assistance" style="position: fixed; right: 40px; bottom: 96px; z-index: 45; width: 400px; max-width: calc(100vw - 80px); background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 4px; display: flex; flex-direction: column; overflow: hidden">
+<section class="m-chat" aria-label="Assistance" style="position: fixed; right: 40px; bottom: 96px; z-index: 45; width: 400px; max-width: calc(100vw - 80px); background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 4px; display: flex; flex-direction: column; overflow: hidden">
 <div style="padding: 10px 8px 10px 18px; background: #0E2A4F; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center">
 <div><strong style="font-size: 16px; font-weight: 600">Assistance</strong><div style="font-size: 13px; color: #B7C2CF">{{chatSub}}</div></div>
 <button onClick="{{toggleChat}}" aria-label="Fermer l'assistant" style="width: 48px; height: 48px; background: transparent; border: 0; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
@@ -383,19 +435,19 @@ input:focus{outline:2px solid #1F64B5;outline-offset:1px}
 </sc-if>
 
 <sc-if value="{{splash}}">
-<div onClick="{{skipSplash}}" role="dialog" aria-label="Ta qualité d'hier" style="position: fixed; inset: 0; z-index: 60; box-sizing: border-box; padding: 40px 120px 56px; background: #0E2A4F; color: #FFFFFF; display: flex; flex-direction: column; cursor: pointer">
+<div class="m-splash" onClick="{{skipSplash}}" role="dialog" aria-label="Ta qualité d'hier" style="position: fixed; inset: 0; z-index: 60; box-sizing: border-box; padding: 40px 120px 56px; background: #0E2A4F; color: #FFFFFF; display: flex; flex-direction: column; cursor: pointer">
 <div style="display: flex; justify-content: space-between; align-items: center">
 <div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 12px; height: 12px; background: #FFFFFF"></span><span style="font-size: 20px; font-weight: 600">Poste Colis</span></div>
 <button onClick="{{skipSplash}}" style="height: 56px; padding: 0 22px; display: flex; align-items: center; gap: 10px; background: transparent; color: #FFFFFF; border: 1.5px solid #FFFFFF; border-radius: 4px; font-size: 17px; font-weight: 600">Passer<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
 </div>
 <div style="flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 20px">
 <div style="font-size: 22px; color: #B7C2CF">Bonjour XA[…] · shift matin</div>
-<div style="font-size: 34px; font-weight: 500">Ta qualité d’hier</div>
+<div class="m-h2" style="font-size: 34px; font-weight: 500">Ta qualité d’hier</div>
 <div style="display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap">
-<span style="font-size: 180px; font-weight: 600; letter-spacing: -.035em; line-height: .9">{{yPct}}</span>
-<span style="font-size: 34px; font-weight: 500; color: #5FD08F; padding-bottom: 12px">sans erreur</span>
+<span class="m-bignum" style="font-size: 180px; font-weight: 600; letter-spacing: -.035em; line-height: .9">{{yPct}}</span>
+<span class="m-h2" style="font-size: 34px; font-weight: 500; color: #5FD08F; padding-bottom: 12px">sans erreur</span>
 </div>
-<p style="margin: 0; max-width: 760px; font-size: 22px; line-height: 1.45; color: #B7C2CF">{{yDetail}}</p>
+<p class="m-p" style="margin: 0; max-width: 760px; font-size: 22px; line-height: 1.45; color: #B7C2CF">{{yDetail}}</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px">
 <div style="height: 4px; background: #2C4A72"><div style="height: 4px; background: #FFFFFF; animation: splashbar 5s linear forwards"></div></div>
@@ -858,6 +910,7 @@ class Component extends DCLogic {
 
       missingCount: missing.length,
       missingLabel: missing.length + ' colis sans lettre de voiture',
+      missingShort: missing.length + ' sans LV',
       openMissing: () => this.setState({ panel: 'hist', chatOpen: false }),
       scan: s.scan, scanMsg: s.scanMsg, scanOk: s.scanOk,
       scanMsgFg: s.scanOk ? '#127A43' : '#C4161C',
@@ -989,6 +1042,7 @@ class Component extends DCLogic {
         fg: m.from === 'me' ? '#FFFFFF' : N
       })),
       chips: s.tab === 'chef' ? ['Tu peux venir ?', 'C’est urgent', 'C’est réglé, merci'].map((q) => ({ q, go: () => this.sendChef(q), bg: '#FFFFFF', fg: N, line: '#C9D0D8' })) : chips,
+      scanPh: (typeof window !== 'undefined' && window.innerWidth < 760) ? 'Scanne un colis' : 'Scanne un OT, un BR ou un colis allemand',
       onScan: (e) => this.setState({ scan: e.target.value }),
       onKey: (e) => { if (e.key === 'Enter') this.doScan(e.target.value); },
       submitScan: () => this.doScan(s.scan)
